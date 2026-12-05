@@ -221,7 +221,7 @@
     },
     thoughts: [
       'Sandalwood and the space heater. The smell of every morning.',
-      { text: 'River is humming. It\'s not any song. It\'s just River.', when: G => G.flag('askedBraid') },
+      { text: 'River snores. Not loud. Just constantly, like the fridge.', when: G => G.flag('askedBraid') },
     ],
     hotspots: [
       { id: 'beads', name: 'Beaded curtain', x: 140, y: 150, w: 80, h: 256, sfx: 'cloth',
@@ -234,24 +234,24 @@
         use: G => G.say(['The Union-Tribune, folded to sports. SUPER BOWL XXXII COMES TO SAN DIEGO, January 25th.',
           '"Next month," it says. Next month.',
           g => g.dateClue('paper', 'Newspaper: the Super Bowl is here next month. January \'98.')]) },
-      { id: 'river', name: 'River', x: 410, y: 280, w: 90, h: 190, visible: morning, sfx: 'talk',
+      { id: 'river', name: 'River (asleep)', x: 410, y: 270, w: 130, h: 200, visible: morning, sfx: null,
         use: G => {
           if (G.flag('askedBraid')) return G.say([G.flag('beads')
-            ? 'River tips his head at her braid. "Righteous." She touches it without meaning to.'
-            : 'River is tuning the same string for the third time. He catches her looking and grins. She grins back. It\'s easy, for a second.']);
-          G.say(['River is on a floor cushion with his guitar, still in yesterday\'s shirt, tuning a string that was already in tune.',
-            'A TV dinner tray from last night is on the floor beside him. The corn compartment is untouched.',
-            '"Morning, Sarah-bean. Up before me again. That\'s discipline, man. You get that from us."',
-            '"Hey, I got beads at the swap meet. Want me to braid a couple in? Real quick."',
+            ? 'River turns over. "Proud of you," he tells the cushion. He doesn\'t open his eyes.'
+            : 'River pulls the blanket over his head. The guitar slides a little further off the couch. Nobody catches it.']);
+          G.say(['River is asleep on the couch in yesterday\'s shirt, one sock on, the guitar half under him.',
+            'The TV has been on all night. Snow, then an infomercial, then snow.',
+            'A TV dinner tray on the floor, the corn compartment untouched. He went to bed after three. He\'ll get up around noon and call it morning.',
+            'On the tray: a little bag of swap-meet beads and a napkin. "SARAH-BEAN, braid these in u later?? Hard work pays off!! ☮ R"',
             { choice: [
               { text: 'Okay.', then: g => { g.set('askedBraid'); g.set('beads'); g.say([
                 g => AU.play('cloth'),
-                'He braids a thin strand by her ear. Red, yellow, blue. His fingers smell like guitar strings.',
-                '"There." He looks so happy about it.',
-                'She checks it in the TV screen. It\'s fine. It\'s fine.']); } },
+                'She braids a thin strand by her ear herself, using the dark half of the TV screen. Red, yellow, blue.',
+                'River doesn\'t wake up. She tells him "there" anyway, the way he would have.',
+                'It\'s fine. It\'s fine.']); } },
               { text: 'Not today.', then: g => { g.set('askedBraid'); g.say([
-                '"Cool, cool," he says, a little too quickly.',
-                'He goes back to the string. "Be kind out there today, okay? That\'s all that matters."']); } },
+                'She leaves the beads on the tray, next to the corn.',
+                'In his sleep River says, "Be kind, man." To nobody. To the TV.']); } },
             ] }]);
         } },
       { id: 'tapestry', name: 'Tapestry', x: 350, y: 80, w: 160, h: 160,
@@ -313,11 +313,14 @@
       A.circ(c, '#e8b84a', 430, 160, 28); A.circ(c, '#4a3a2a', 421, 155, 2.5); A.circ(c, '#4a3a2a', 439, 155, 2.5); A.line(c, '#4a3a2a', 2, [420, 170, 430, 175, 440, 170]);
       A.rect(c, '#7a5a3a', 330, 300, 200, 90); A.rect(c, '#8a6a46', 330, 280, 200, 36); A.rect(c, '#6a4a30', 322, 300, 22, 100); A.rect(c, '#6a4a30', 516, 300, 22, 100);
       A.poly(c, '#e8e2d0', [342, 318, 402, 312, 406, 330, 344, 334]); A.text(c, '#444', 'U-T', 352, 328, 10);
-      // River on a cushion
+      // River asleep on the couch, TV dinner tray on the floor
       if (!G.flag('evening')) {
-        A.ell(c, '#8a4a7a', 456, 462, 46, 12);
-        A.person(c, 456, 450, { skin: '#dcae8a', hair: '#7a5a3a', long: true, beard: true, top: '#6a7a5a', pants: '#5a5a7a', scale: 0.72 });
-        A.ell(c, '#b07a3a', 478, 410, 22, 16); A.line(c, '#5a3a20', 5, [478, 404, 530, 360]);
+        A.ell(c, '#6a7a5a', 448, 300, 62, 15); A.ell(c, '#8a4a7a', 438, 304, 52, 13);
+        A.circ(c, '#7a5a3a', 506, 294, 15); A.circ(c, '#dcae8a', 504, 297, 11); A.ell(c, '#7a5a3a', 500, 306, 9, 6);
+        A.line(c, '#4a3024', 1.5, [498, 294, 504, 295]);
+        A.ell(c, '#e8e2d0', 384, 308, 10, 5);
+        A.ell(c, '#b07a3a', 430, 322, 22, 10); A.line(c, '#5a3a20', 5, [450, 322, 500, 330]);
+        A.rect(c, '#b8b8b0', 420, 440, 64, 26); A.rect(c, '#9a9a90', 424, 444, 26, 18); A.rect(c, '#e0c040', 454, 444, 26, 18);
       }
       // records + turntable + plant
       A.rect(c, '#8a6a46', 520, 350, 84, 60);

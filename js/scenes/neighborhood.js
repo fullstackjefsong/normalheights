@@ -99,14 +99,15 @@
         use: G => G.say(['Sky reads her horoscope out of yesterday\'s paper. Then Sarah\'s. Then her own again.', 'The man across the street is watching. Sarah doesn\'t look at the man.']) },
       { id: 'river', name: 'River', x: 60, y: 270, w: 70, h: 200, visible: eve, sfx: 'talk',
         use: G => {
-          if (G.flag('riverDusk')) return G.say(['River is on the step with a can of beer, peeling the label off in one long strip. He lifts it at her.']);
+          if (G.flag('riverDusk')) return G.say(['River is on the step, pinching out a joint between two fingers and tucking it behind his ear for later. He lifts his chin at her.']);
           G.set('riverDusk');
-          G.say(['River is sitting on the step. "Hey, you. How was school?"', { choice: [
+          G.say(['River is sitting on the step, a joint going in his cupped hand. He waves the smoke away from her, late, like that counts.',
+            'He just got up a few hours ago. "Hey, you. How was school?"', { choice: [
             { text: '"Good."', then: g => g.say(['"That\'s my girl. You work so hard. We\'re so proud of you." He says it to the street.',
-              'He hugs her. He smells like cigarettes and microwave popcorn.',
+              'He hugs her. He smells like pot and microwave popcorn.',
               '"There\'s a Salisbury steak in the freezer if you\'re hungry. Go wild."']) },
             { text: '"I don\'t know. Weird."', then: g => g.say(['River nods for a long time. "Weird is good, Sarah-bean. We raised you to be weird."',
-              'He hugs her anyway. Or because. He smells like cigarettes and microwave popcorn.',
+              'He hugs her anyway. Or because. He smells like pot and microwave popcorn.',
               '"There\'s a Salisbury steak in the freezer if you\'re hungry. Go wild."']) },
           ] }]);
         } },

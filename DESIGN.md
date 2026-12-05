@@ -43,8 +43,8 @@ time. Waking up out of time only makes that old feeling visible.
 How it shows, quietly, through objects and short memories, never speeches:
 - **House:** a chore wheel with "Sky" and "River" instead of Mom and Dad whose
   arrow hasn't moved since August; a fridge note, "Hard work + kindness =
-  EVERYTHING", above two Hungry-Man dinners; River at the guitar in yesterday's
-  shirt telling her she gets her discipline "from us".
+  EVERYTHING", above two Hungry-Man dinners; River asleep on the couch at
+  breakfast time with the TV still on from the night before.
 - **Childhood memory fragments:** a beautiful painted lunchbox that was mostly
   empty, and "I ate at home"; a beach birthday party where somebody else's mom
   drove her home; asking for a Barbie and getting a talk about love, the same
@@ -81,9 +81,11 @@ options read as plain dialogue, not as sides. The response changes only the
 next few lines and, sometimes, a later echo; it never affects progress and is
 never recorded as a choice.
 
-- **House, morning:** River, in yesterday's shirt beside last night's TV
-  dinner tray, offers to braid beads into her hair. Yes: later, on the bus, a
-  few beads in her palm. Not today: "cool, cool", then "Be kind out there."
+- **House, morning:** River is asleep on the couch in yesterday's shirt. He
+  stays up late and sleeps until noon. Beside last night's TV dinner tray are
+  swap-meet beads and a napkin note: "braid these in u later??" Okay: Sarah
+  braids them in herself, and later on the bus a few beads are in her palm.
+  Not today: she leaves them, and he mumbles "Be kind, man" in his sleep.
 - **Halloran Court:** Sky, in her bathrobe on the rug, gives her five ones
   for lunch: "I was going to make you something. Tomorrow, for real."
 - **Kwan's Corner Market:** Lunchables or trail mix. Mr. Kwan rings it up
@@ -104,7 +106,8 @@ never recorded as a choice.
   the fitting-room mirror the outfit looks right and she looks like someone
   else; she checks the tag and hangs it back up (see Money).
 - **Rolberto's:** "With everything?" A pause, then "Yeah."
-- **Home at dusk:** River, with a beer on the step, asks how school was.
+- **Home at dusk:** River, smoking a joint on the step a few hours after
+  getting up, asks how school was.
   "Good." brings "We're so proud of you", said to the street; either way,
   there's a Salisbury steak in the freezer.
 
