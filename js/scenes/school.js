@@ -36,9 +36,9 @@
           if (G.flag('office')) return G.say(['The secretary is on the phone. She waves at Sarah like Sarah is someone she\'s seen before.']);
           G.say(['The attendance office. A secretary with reading glasses on a beaded chain.', '"Name?" Sarah says it. A checkmark.',
             'Marked present. She doesn\'t feel it.',
-            'In her binder: the aquarium slip. Sky\'s peace sign where a name should go.', { choice: [
+            'In her binder: the aquarium slip. "Sky, MBA (in progress)" where a parent\'s name should go.', { choice: [
               { text: 'Hand it in like that.', then: g => { g.set('slip', 'peace'); slipDone(g, ['The secretary looks at it a long second. "Okay, hon." It goes on the pile.']); } },
-              { text: 'Sign it again, neatly.', then: g => { g.set('slip', 'forged'); slipDone(g, ['She borrows a pen and writes Sky\'s full name underneath in careful, normal handwriting. It looks like anyone\'s mom.', 'It goes on the pile.']); } },
+              { text: 'Sign it again, neatly.', then: g => { g.set('slip', 'forged'); slipDone(g, ['She borrows a pen and writes Sky\'s full name underneath in careful, normal handwriting. No title. It looks like anyone\'s mom.', 'It goes on the pile.']); } },
               { text: 'Keep it in the binder.', then: g => { g.set('slip', 'kept'); slipDone(g, ['She closes the binder. There\'s still time. There\'s always still time.']); } },
             ] }]);
         } },

@@ -11,7 +11,8 @@
     G.flag('beads') ? 'One of River\'s beads is still caught in her hair. She leaves it.'
       : 'Her hair still smells like this morning\'s incense.',
     'Through the window, one of their records, a little too loud, and the microwave beeping. She knows every word.',
-    'Sky passes the window and lifts a hand. Sarah lifts the burrito. Sky laughs.',
+    'River passes the window and lifts a hand. Sarah lifts the burrito. River laughs.',
+    'Across town, Sky is saying "Thank you for calling" for the two-hundredth time tonight, in her strong voice.',
     'When she was little, she sat on this curb until the streetlights came on.',
     'Nobody ever called her in. "We trust you," they said. She waited anyway.',
     '"93 \'til infinity" in her head. Or maybe it\'s the record. Both, kind of.',
@@ -27,7 +28,7 @@
     const lines = ENDING(G), at = i => LEAD + i * BEAT;
     const porch = at(lines.length) + 0.5;
     G.cinematic = { stage: 'ending', t: 0, lines, porch, done: porch + 7.5,
-      sky: at(lines.findIndex(l => l.startsWith('Sky passes'))),
+      sky: at(lines.findIndex(l => l.startsWith('River passes'))),
       lights: [1.5, at(lines.findIndex(l => l.startsWith('When she was little'))) + 2.6, at(lines.length - 4) + 1] };
     G.state.x = 700;
   };
@@ -42,13 +43,13 @@
       if (eve(G) || G.flag('skyMoney')) return;
       G.set('skyMoney');
       G.say([
-        'Sky is on a rug under the pepper tree in her bathrobe, a mug of instant coffee going cold beside her.',
-        'She opens one eye. "Morning, my love! Look at you, up and out. That\'s hard work. That\'s character."',
+        'Sky is on a rug under the pepper tree in her bathrobe, a used textbook open on her knees: PRINCIPLES OF MANAGEMENT. Every line is highlighted yellow.',
+        'She opens one eye. "Morning, my love! Look at you, up and out. That\'s a strong woman. You get that from me."',
         g => AU.play('paper'),
         'She digs in the robe pocket and presses something into Sarah\'s hand. Five ones, folded small.',
-        '"For lunch. I was going to make you something. Tomorrow, for real."',
+        '"For lunch. I was going to make you something, but I had a case study. That\'s the life of a working woman, baby."',
         g => g.earn('sky', 500),
-        'The eye closes again. "Be kind today, okay? Kindness is everything."',
+        '"Be kind today, okay? And never let anybody tell you what you\'re worth." She closes her eyes again.',
       ]);
     },
     update(G, dt) {
@@ -96,7 +97,7 @@
         navigation: { label: 'Home', enabled: G => !eve(G) },
         use: G => (eve(G) ? G.think('Not yet.', 3) : G.goto('living', 860)) },
       { id: 'sky', name: 'Sky', x: 260, y: 330, w: 90, h: 140, visible: G => !eve(G), sfx: null,
-        use: G => G.say(['Sky reads her horoscope out of yesterday\'s paper. Then Sarah\'s. Then her own again.', 'The man across the street is watching. Sarah doesn\'t look at the man.']) },
+        use: G => G.say(['Sky reads a sentence out loud from the textbook, to the yard: "Leadership is a choice." She nods at it like it agreed with her.', 'The man across the street is watching. Sarah doesn\'t look at the man.']) },
       { id: 'river', name: 'River', x: 60, y: 270, w: 70, h: 200, visible: eve, sfx: 'talk',
         use: G => {
           if (G.flag('riverDusk')) return G.say(['River is on the step, pinching out a joint between two fingers and tucking it behind his ear for later. He lifts his chin at her.']);
@@ -105,9 +106,11 @@
             'He just got up a few hours ago. "Hey, you. How was school?"', { choice: [
             { text: '"Good."', then: g => g.say(['"That\'s my girl. You work so hard. We\'re so proud of you." He says it to the street.',
               'He hugs her. He smells like pot and microwave popcorn.',
+              '"Your mom\'s on shift till midnight. She\'s a warrior, man."',
               '"There\'s a Salisbury steak in the freezer if you\'re hungry. Go wild."']) },
             { text: '"I don\'t know. Weird."', then: g => g.say(['River nods for a long time. "Weird is good, Sarah-bean. We raised you to be weird."',
               'He hugs her anyway. Or because. He smells like pot and microwave popcorn.',
+              '"Your mom\'s on shift till midnight. She\'s a warrior, man."',
               '"There\'s a Salisbury steak in the freezer if you\'re hungry. Go wild."']) },
           ] }]);
         } },
@@ -168,7 +171,7 @@
       A.rect(c, '#5a7a7a', 124, 236, 52, 168);
       A.rect(c, e ? '#e8b060' : '#2a3a4a', 196, 220, 40, 50); A.rect(c, '#e8dcc0', 194, 218, 44, 4);
       if (cin && cin.t > cin.sky && cin.t < cin.sky + BEAT) {
-        // Sky's silhouette crosses the lit window and waves.
+        // River's silhouette crosses the lit window and waves.
         const u = cin.t - cin.sky, sx = u < 1 ? 186 + 30 * smooth(u) : u < 3.6 ? 216 : 216 + 34 * smooth((u - 3.6) / 1);
         c.save(); c.beginPath(); c.rect(196, 220, 40, 50); c.clip();
         A.ell(c, '#4a2e2a', sx, 268, 15, 14); A.circ(c, '#4a2e2a', sx, 244, 7);
@@ -258,10 +261,10 @@
           if (!G.flag('kidAsked')) {
             G.set('kidAsked');
             return G.say(['Danny from the apartments is at the stop with a Lakers backpack that used to be someone else\'s.',
-              '"Why\'s your mom always outside in her bathrobe?"',
+              '"My mom says your mom\'s getting an MBA. At City."',
               { choice: [
                 { text: '"She\'s weird."', then: g => { g.set('kid', 'weird'); g.say(['Danny shrugs. "Oh."', 'That\'s it. That\'s the whole thing.']); } },
-                { text: '"She works nights."', then: g => { g.set('kid', 'nights'); g.say(['Danny shrugs. "Oh. My mom too."', 'His mom actually does.']); } },
+                { text: '"She\'s in business school."', then: g => { g.set('kid', 'business'); g.say(['Danny thinks about it. "My mom says she answers phones."', '"Both," Sarah says. Danny shrugs. That\'s the whole thing.']); } },
               ] }]);
           }
           G.say(['She counts her change on the bench before the bus comes. Four quarters. She counts them twice.',

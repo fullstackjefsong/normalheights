@@ -7,9 +7,9 @@
     home: { name: 'The trolley, then the bus, home', to: 'adams', x: 620, door: 'Pull the cord', trolley: false },
   };
   const ECHO = {
-    school: G => (G.val('kid') === 'weird' ? 'Three stops later she\'s still thinking of better answers. "She\'s sick." "She works from home."'
-      : 'Three stops later she\'s still thinking about it. Danny\'s mom wears a uniform. Danny will figure it out.'),
-    mall: G => ({ peace: 'Sky\'s peace sign is in a stack in the office now. Somebody will hold it up. Maybe not.',
+    school: G => (G.val('kid') === 'weird' ? 'Three stops later she\'s still thinking of better answers. "She\'s busy." "She\'s really smart, actually."'
+      : 'Three stops later she\'s still thinking about it. "Both." It sounded true. She isn\'t sure which half.'),
+    mall: G => ({ peace: '"MBA (in progress)" is in a stack in the office now. Somebody will read it out loud in the teachers\' lounge. Maybe not.',
       forged: 'Sky\'s name, in her handwriting. It looked so normal.',
       kept: 'The aquarium slip is still in her binder. She can feel it there.' })[G.val('slip')] || 'Mission Valley. She used to think the trolley went all the way to Mexico. It does, just not from here.',
     home: G => (G.val('treat') === 'token' ? 'Forty seconds. She replays them anyway.' : 'Thirty-eight dollars. She does the math again, for no reason.'),

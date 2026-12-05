@@ -80,8 +80,8 @@
       { id: 'binder', name: 'Binder', x: 752, y: 432, w: 90, h: 40, sfx: 'paper',
         use: G => G.say(['Her binder, covered in ballpoint stars and band names written in bubble letters.',
           'In the front pocket: a free-lunch form she filled out herself, never turned in. And a field-trip slip for the aquarium.',
-          'Sky signed the slip with a peace sign. Just the peace sign.',
-          g => g.addClue('binder', 'Binder pocket: lunch form. Aquarium slip. The peace sign.')]) },
+          'Sky signed the slip "Sky, MBA (in progress)." She underlined MBA twice.',
+          g => g.addClue('binder', 'Binder pocket: lunch form. Aquarium slip. "MBA (in progress)."')]) },
     ],
     draw(c, G) {
       A.room(c, '#c9b49a', '#7d5e44');
@@ -264,7 +264,8 @@
         use: G => G.say(['A beige PC, its fan humming through the front room. Windows 95. A stack of floppy disks with crossed-out labels.',
           'The scholarship letter is tucked under the keyboard. Sarah\'s name. The money went toward this.',
           '"Your computer," Sky called it.',
-          'River\'s song lists. Sky\'s flyers. Her school report, somewhere behind them.',
+          'River\'s song lists. Sky\'s essays for business class. Her school report, somewhere behind them.',
+          'Sky\'s résumé is open in WordPerfect. "Call center" has become "Client Relations Leadership."',
           'A game of Solitaire is still open from last night. Nobody won.',
           'She moves a coffee mug off the mouse pad.',
           g => g.addClue('computer', 'The PC. My scholarship letter under the keyboard. Everybody\'s files.')]) },
@@ -274,6 +275,7 @@
       { id: 'fridge', name: 'Fridge', x: 650, y: 150, w: 92, h: 256,
         use: G => G.say(['A chore wheel: SKY. RIVER. SARAH. It never says Mom and Dad. The arrow hasn\'t moved since August.',
           'A note in Sky\'s handwriting: "Hard work + kindness = EVERYTHING. So proud of you, kiddo." A heart. A spiral.',
+          'A magnet holds up Sky\'s shift schedule: 4 to midnight, a headset drawn in the corner. Next to it, a bumper sticker: WELL-BEHAVED WOMEN RARELY MAKE HISTORY.',
           'Inside: two Hungry-Man dinners, a squeeze bottle of ranch, half a can of orange soda with foil over the top.',
           g => g.addClue('fridge', '"Hard work + kindness = EVERYTHING." The chore wheel hasn\'t moved since August.')]) },
       { id: 'flyer', name: 'Flyer', x: 662, y: 290, w: 60, h: 50, sfx: 'paper',
@@ -292,7 +294,9 @@
         } },
       { id: 'notice', name: 'Candle', x: 866, y: 300, w: 36, h: 50, sfx: 'paper',
         use: G => G.say(['A notice from the gas and electric company, folded under the candle. FINAL, in red.',
-          'River called it "just paper." She folds it back the way it was.']) },
+          'Under it, a student loan statement in Sky\'s name. The number has a comma in it.',
+          'On the envelope, in Sky\'s pen: "An investment in ME." Then, smaller: "in US."',
+          'River called it all "just paper." She folds it back the way it was.']) },
     ],
     draw(c, G) {
       A.room(c, '#d8b98c', '#7a5a40');

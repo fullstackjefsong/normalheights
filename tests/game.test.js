@@ -226,7 +226,7 @@ test('the family PC records Sarah\'s scholarship without changing her spending m
   run.G.use(h);
   const lines = run.G.queue[0].lines.filter(line => typeof line === 'string').join(' ');
   assert.match(lines, /scholarship.*Sarah's name/);
-  assert.match(lines, /River's song lists.*Sky's flyers.*Her school report/);
+  assert.match(lines, /River's song lists.*Sky's essays.*Her school report/);
   settle(run);
   assert.equal(run.G.has('computer'), true);
   assert.equal(run.G.money(), 0);

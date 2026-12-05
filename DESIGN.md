@@ -23,6 +23,17 @@ who never quite agreed to grow up. That is why they live where they do, in the
 poorest corner of Normal Heights. Dinner is a TV dinner or whatever is in the
 freezer; the counter holds boxed macaroni, Tang and Doritos.
 
+River stays up past three and sleeps until noon. Sky is the same woman-child
+underneath, but she has caught the empowerment buzz and sees herself as an
+intellectual and a strong working woman. She works a minimum-wage call-center
+shift (4 to midnight) and has taken out a large student loan for what she
+calls her MBA at the local community college. She highlights every line of
+her used textbook, signs school forms "Sky, MBA (in progress)", rewrites
+"call center" on her résumé as "Client Relations Leadership", and calls the
+loan "an investment in ME" (then, smaller, "in US"). Every poor choice is
+narrated as strength. None of it is ever contradicted in the game; the
+player sees the bills and the empty fridge next to the words.
+
 They talk like wonderful parents. "Hard work and kindness are everything."
 "We're so proud of you." "We trust you." They say it warmly and often, and
 they mean it in the moment. In practice Sarah packs nothing because there is
@@ -32,7 +43,7 @@ arrive together, in the same voice, and nobody ever points at the gap.
 
 That gap is the source of Sarah's quiet dysfunction. She cannot be angry at
 people who are so gentle and so sure they are doing well, so she learns to
-cover: she lies smoothly about lunch, about her mom's bathrobe, about where a
+cover: she lies smoothly about lunch, about what her mom does, about where a
 sweater came from. With peers she is always watching how other families work
 (the crustless sandwich, the note on the napkin, the mom who "never lets" her
 have Lunchables) and adjusting half a beat late.
@@ -86,12 +97,15 @@ never recorded as a choice.
   swap-meet beads and a napkin note: "braid these in u later??" Okay: Sarah
   braids them in herself, and later on the bus a few beads are in her palm.
   Not today: she leaves them, and he mumbles "Be kind, man" in his sleep.
-- **Halloran Court:** Sky, in her bathrobe on the rug, gives her five ones
-  for lunch: "I was going to make you something. Tomorrow, for real."
+- **Halloran Court:** Sky, in her bathrobe on the rug with a fully
+  highlighted management textbook, calls Sarah "a strong woman. You get that
+  from me," and gives her five ones for lunch: "I was going to make you
+  something, but I had a case study. That's the life of a working woman."
 - **Kwan's Corner Market:** Lunchables or trail mix. Mr. Kwan rings it up
   without comment. She explains anyway, to nobody.
-- **Bus stop:** a neighbor kid asks why her mom is always outside in her
-  bathrobe. "She's weird." or "She works nights." His mom actually does.
+- **Bus stop:** a neighbor kid says his mom says Sarah's mom is getting an
+  MBA. "She's weird." or "She's in business school." ("My mom says she
+  answers phones." "Both.")
 - **School hallway:** a girl asks where she got her sweater. "Contempo." or
   "It was my mom's." (It was in the Goodwill bag.)
 - **English class:** "Describe a place where you belong." She writes
@@ -100,7 +114,7 @@ never recorded as a choice.
 - **Lunch area:** the girls at the planters make room. Lunchables, a free
   tray, or "I ate already" beside a girl who crumples her mom's napkin note
   without reading it.
-- **School office:** a field-trip slip with Sky's peace-sign signature, and a
+- **School office:** a field-trip slip signed "Sky, MBA (in progress)", and a
   free-lunch form Sarah filled out herself.
 - **Mall:** an unnamed clothing store, a photo booth, girls comparing bags. In
   the fitting-room mirror the outfit looks right and she looks like someone
@@ -109,7 +123,8 @@ never recorded as a choice.
 - **Home at dusk:** River, smoking a joint on the step a few hours after
   getting up, asks how school was.
   "Good." brings "We're so proud of you", said to the street; either way,
-  there's a Salisbury steak in the freezer.
+  "Your mom's on shift till midnight. She's a warrior, man," and there's a
+  Salisbury steak in the freezer.
 
 Echoes, not records: a later line may quietly reflect an earlier answer (a
 bead found in a coat pocket, the unsigned slip still in her binder), so the
@@ -134,9 +149,10 @@ verified; confirm or use them only as things Sarah mentions, not storefronts.
 Sky is her mom, River is her dad (placeholder names).
 
 ## Money
-Sky and River drift between odd jobs, craft fairs and a few guitar lessons,
-with no steady paycheck. They call it freedom. To Sarah it means being poor,
-quietly and all the time. The game never says "poor". It shows it.
+River drifts between odd jobs and a few guitar lessons. Sky answers phones at a
+call center for minimum wage and owes more on her student loan than the
+family makes in a year. They call it freedom and ambition. To Sarah it means
+being poor, quietly and all the time. The game never says "poor". It shows it.
 
 Tone rule: no misery tourism. Nobody is cruel; neighbors are kind. The poverty
 shows in what Sarah counts, hides and goes without, and in how carefully she
@@ -149,8 +165,9 @@ game numbers, not claims about 1997 prices.
 
 - **House:** a rented, sagging little place where nothing is new. Duct tape
   on the hammock rope, a space heater instead of central heat, a shutoff
-  notice from the gas and electric company folded under a candle (River calls
-  it "just paper"), powdered milk, boxed macaroni, Tang, TV dinners in the
+  notice from the gas and electric company folded under a candle, with Sky's
+  student loan statement under it ("An investment in ME"; River calls it all
+  "just paper"), powdered milk, boxed macaroni, Tang, TV dinners in the
   freezer, and a stack of coupons Sarah clipped that nobody takes to the
   store.
 - **Halloran Court:** the shabby end of Normal Heights. Chain-link fences, a
@@ -244,9 +261,9 @@ Dusk. Sarah sits on the curb outside Kwan's Corner Market with the California
 burrito, still warm through the foil. Letterbox bars close in and the camera
 pushes in slowly while short lines appear as subtitles. The streetlights come
 on one at a time. Through the window of the little house, one of Sky and
-River's records plays a little too loud over the microwave beeping; Sky passes
-the window and waves, and
-Sarah lifts the burrito back. She doesn't go in yet.
+River's records plays a little too loud over the microwave beeping; River
+passes the window and waves, and Sarah lifts the burrito back. Across town,
+Sky is on her call-center shift. She doesn't go in yet.
 
 A few last thoughts, small and unresolved: what she owes or will spend
 tomorrow, an echo of her journal entry and the beads, sitting on this same
