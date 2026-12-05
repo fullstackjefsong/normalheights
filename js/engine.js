@@ -1,7 +1,7 @@
 // Core loop: input, walking, dialogue and choices, thoughts, money, notebook, fades, save/load.
 (function () {
   'use strict';
-  const W = 960, H = 540, KEY = 'normalheights-save-v1';
+  const W = 960, H = 540, KEY = 'normalheights-save-v2';
   const cv = document.getElementById('game'), c = cv.getContext('2d');
   const newGameButton = document.getElementById('new-game-button');
   let resumeAvailable = false;

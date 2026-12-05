@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const KEY = 'normalheights-save-v1';
+const KEY = 'normalheights-save-v2';
 const FILES = ['art', 'engine', 'scenes/house', 'scenes/neighborhood', 'scenes/transit', 'scenes/school'];
 const SRC = FILES.map(f => fs.readFileSync(path.join(__dirname, '..', 'js', f + '.js'), 'utf8'));
 const MOODS = ['house', 'street', 'ride', 'school', 'mall', 'dusk', 'end'];

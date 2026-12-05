@@ -269,7 +269,7 @@ distant, ending slower.
 ## Build order
 1. ~~Create this separate project.~~ Done.
 2. Copy and adapt engine, art helpers, audio, dialogue, notebook and saves;
-   new save key `normalheights-save-v1`; remove the bilingual system.
+   new save key `normalheights-save-v2`; remove the bilingual system.
 3. House and date puzzle.
 4. Halloran Court, Adams Avenue, Rolberto's.
 5. Bus transition and Mission Bay High.
