@@ -1,0 +1,164 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const KEY = 'normalheights-save-v1';
+const FILES = ['art', 'engine', 'scenes/house', 'scenes/neighborhood', 'scenes/transit', 'scenes/school'];
+const SRC = FILES.map(f => fs.readFileSync(path.join(__dirname, '..', 'js', f + '.js'), 'utf8'));
+const MOODS = ['house', 'street', 'ride', 'school', 'mall', 'dusk', 'end'];
+
+function boot(storage = new Map()) {
+  const el = () => ({ hidden: false, events: {}, addEventListener(n, fn) { this.events[n] = fn; } });
+  const canvas = { ...el(), getContext: () => ({}) };
+  const button = el(), events = {};
+  const ctx = vm.createContext({
+    console, Image: class {}, requestAnimationFrame() {},
+    addEventListener: (n, fn) => { events[n] = fn; },
+    document: { getElementById: id => ({ game: canvas, 'new-game-button': button })[id] },
+    localStorage: { getItem: k => storage.get(k) || null, setItem: (k, v) => storage.set(k, v) },
+    AU: { music: true, sfx: true, init() {}, play() {}, setMusic() {}, setSfx() {},
+      setMood(m) { if (!MOODS.includes(m)) throw new Error('bad mood ' + m); } },
+  });
+  ctx.window = ctx;
+  SRC.forEach(s => vm.runInContext(s, ctx));
+  const G = ctx.G;
+  G.boot();
+  const press = code => events.keydown({ code, target: canvas, preventDefault() {} });
+  return { G, press, storage, button };
+}
+
+// Advances time and answers dialogue until nothing is pending. `picks` are regexes matched against choice text, in order.
+function settle(run, picks = []) {
+  const { G, press } = run;
+  for (let n = 0; n < 4000; n++) {
+    G.step(0.05);
+    const d = G.queue[0];
+    if (d && d.i < d.lines.length) {
+      const line = d.lines[d.i];
+      if (line && line.choice) {
+        const want = picks.shift();
+        const k = want ? line.choice.findIndex(o => want.test(o.text)) : 0;
+        assert.ok(k >= 0, `no choice matching ${want} in ${line.choice.map(o => o.text)}`);
+        press('Space'); press('Digit' + (k + 1));
+      } else if (typeof line === 'string') press('Space');
+      continue;
+    }
+    if (!G.queue.length && G.fade.a === 0 && G.fade.target === 0 && !G.cinematic) break;
+  }
+  assert.equal(picks.length, 0, 'unused picks');
+}
+function use(run, id, picks) {
+  const h = run.G.scenes[run.G.state.scene].hotspots.find(x => x.id === id && (!x.visible || x.visible(run.G)));
+  assert.ok(h, `hotspot ${id} in ${run.G.state.scene}`);
+  run.G.player.x = Math.max(0, h.x + h.w / 2);
+  run.G.use(h);
+  settle(run, picks);
+}
+function walk(run, dir) {
+  const { G } = run, from = G.state.scene;
+  G.keys[dir === 'right' ? 'ArrowRight' : 'ArrowLeft'] = true;
+  for (let n = 0; n < 400 && G.state.scene === from; n++) G.step(0.05);
+  G.keys = {};
+  settle(run);
+  return G.state.scene !== from;
+}
+function start() {
+  const run = boot();
+  run.press('Enter');
+  settle(run);
+  return run;
+}
+
+// Worst-case spending: Lunchables paid now, all three fares, a pretzel.
+function playToBurrito(run, opts = {}) {
+  const { G } = run;
+  ['calendar', 'schedule', 'tapes'].forEach(id => use(run, id));
+  assert.equal(G.flag('year'), false);
+  assert.ok(walk(run, 'right')); assert.equal(G.state.scene, 'bathroom');
+  assert.ok(walk(run, 'right')); assert.equal(G.state.scene, 'living');
+  assert.equal(walk(run, 'right'), false, 'the door waits for the year and the jar');
+  use(run, 'paper');
+  assert.equal(G.flag('year'), true);
+  use(run, 'river', [/Okay/]);
+  use(run, 'jar'); use(run, 'jar');
+  assert.equal(G.money(), 435);
+  assert.ok(walk(run, 'right')); assert.equal(G.state.scene, 'court');
+  assert.equal(G.money(), 935);
+  use(run, 'kwans', [/Lunchables/, /Pay now/]);
+  assert.equal(G.money(), 735);
+  assert.ok(walk(run, 'right')); assert.equal(G.state.scene, 'adams');
+  use(run, 'busstop', [/weird/]);
+  use(run, 'busstop');
+  assert.equal(G.state.scene, 'bus');
+  if (opts.reloadOnBus) {
+    const again = boot(run.storage); again.press('Enter'); settle(again);
+    assert.equal(again.G.state.scene, 'bus'); assert.equal(again.G.money(), 635);
+    run = again;
+  }
+  run.G.step(3); settle(run);
+  use(run, 'door');
+  const g = run.G;
+  assert.equal(g.state.scene, 'hallway');
+  assert.equal(walk(run, 'right'), false, 'lunch waits for English');
+  use(run, 'locker'); use(run, 'jen', [/mom made/]);
+  use(run, 'office', [/neatly/, /Hand it in/]);
+  use(run, 'door'); assert.equal(g.state.scene, 'classroom');
+  use(run, 'journal', [/ocean/]); use(run, 'teacher');
+  assert.equal(g.state.scene, 'hallway'); assert.equal(g.flag('classDone'), true);
+  assert.ok(walk(run, 'right')); assert.equal(g.state.scene, 'lunch');
+  use(run, 'busstop'); assert.equal(g.state.scene, 'lunch', 'not before lunch');
+  use(run, 'planters', [/Lunchables/]);
+  use(run, 'busstop'); assert.equal(g.state.scene, 'bus');
+  use(run, 'door'); assert.equal(g.state.scene, 'mall');
+  use(run, 'platform'); assert.equal(g.state.scene, 'mall', 'mall first');
+  use(run, 'store'); use(run, 'amc'); use(run, 'food', [/pretzel/]);
+  assert.equal(g.flag('mallDone'), true);
+  use(run, 'platform'); use(run, 'door');
+  assert.equal(g.state.scene, 'adams'); assert.equal(g.flag('evening'), true);
+  assert.equal(g.money(), 285);
+  return run;
+}
+
+test('a full day, worst-case spending, leaves exactly the price of the burrito', () => {
+  const run = playToBurrito(start());
+  const { G } = run;
+  use(run, 'rolbertos'); assert.equal(G.state.scene, 'rolbertos');
+  use(run, 'counter', [/Bean and cheese/, /Actually, a California/, /To go/]);
+  assert.equal(G.money(), 0);
+  G.step(7); settle(run);
+  assert.equal(G.flag('ready'), true);
+  use(run, 'window'); assert.equal(G.flag('burrito'), true);
+  assert.ok(walk(run, 'left')); assert.equal(G.state.scene, 'adams');
+  assert.ok(walk(run, 'left')); assert.equal(G.state.scene, 'court');
+  assert.equal(walk(run, 'left'), false, 'home waits at dusk');
+  use(run, 'river', [/Weird/]);
+  use(run, 'curb');
+  for (let n = 0; n < 1600 && G.mode !== 'end'; n++) G.step(0.05);
+  assert.equal(G.mode, 'end');
+  assert.equal(G.flag('finished'), true);
+});
+
+test('reloading mid-day does not charge twice or pay twice', () => {
+  const run = playToBurrito(start(), { reloadOnBus: true });
+  assert.equal(run.G.money(), 285);
+  assert.equal(run.G.spend('fare1', 100), false, 'a booked fare is never charged again');
+  assert.equal(run.G.earn('jar', 435), false);
+});
+
+test('title: resume continues a saved day; R starts over', () => {
+  const run = start();
+  use(run, 'calendar');
+  const saved = run.storage.get(KEY);
+  const again = boot(new Map([[KEY, saved]]));
+  assert.equal(again.button.hidden, false);
+  again.press('Enter'); settle(again);
+  assert.equal(again.G.has('calendar'), true);
+  const fresh = boot(new Map([[KEY, saved]]));
+  fresh.press('KeyR'); settle(fresh);
+  assert.equal(fresh.G.has('calendar'), false);
+  assert.equal(fresh.G.state.scene, 'room');
+  const none = boot();
+  assert.equal(none.button.hidden, true);
+});
