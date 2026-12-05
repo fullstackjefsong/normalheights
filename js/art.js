@@ -189,11 +189,6 @@
     for (let i = x + 6; i < x + w; i += 12) A.rect(c, 'rgba(30,30,32,0.85)', i, y, 3, h);
     A.rect(c, 'rgba(30,30,32,0.85)', x, y + h / 2, w, 3);
   };
-  A.routeLabels = (c, left, right) => {
-    A.rect(c, 'rgba(20,16,14,0.55)', 0, 512, 960, 28);
-    if (left) A.text(c, '#efe2c8', '← ' + left, 16, 532, 15);
-    if (right) A.text(c, '#efe2c8', right + ' →', 944, 532, 15, 'right');
-  };
   // Interior shell: wall, baseboard, wood floor.
   A.room = (c, wall, floor = '#8a6a4c') => {
     A.rect(c, wall, 0, 0, 960, 410);

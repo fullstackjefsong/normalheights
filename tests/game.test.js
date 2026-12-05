@@ -134,8 +134,17 @@ test('a full day, worst-case spending, leaves exactly the price of the burrito',
   assert.ok(walk(run, 'left')); assert.equal(G.state.scene, 'court');
   assert.equal(walk(run, 'left'), false, 'home waits at dusk');
   use(run, 'river', [/Weird/]);
-  use(run, 'curb');
-  for (let n = 0; n < 1600 && G.mode !== 'end'; n++) G.step(0.05);
+  G.use(G.scenes.court.hotspots.find(h => h.id === 'curb'));
+  const cin = G.cinematic;
+  assert.equal(cin.stage, 'ending');
+  assert.ok(cin.lines.includes('Nobody ever called her in. They trusted her. She waited anyway.'));
+  assert.ok(cin.lines.at(-1) === 'It is also not.');
+  assert.ok(G.scenes.court.camera(G).z >= 1, 'the ending is framed by a camera');
+  run.press('Space');
+  assert.equal(cin.t, 4, 'Space skips to the first line');
+  run.press('Space');
+  assert.equal(cin.t, 8.8, 'and on to the next one');
+  for (let n = 0; n < 1800 && G.mode !== 'end'; n++) G.step(0.05);
   assert.equal(G.mode, 'end');
   assert.equal(G.flag('finished'), true);
 });
@@ -161,4 +170,64 @@ test('title: resume continues a saved day; R starts over', () => {
   assert.equal(fresh.G.state.scene, 'room');
   const none = boot();
   assert.equal(none.button.hidden, true);
+});
+
+test('waking blinks from darkness to blur, back to darkness, then focus before dialogue', () => {
+  const run = boot(), { G } = run;
+  run.press('Enter');
+  const advance = seconds => { for (let t = 0; t < seconds; t += 0.05) G.step(0.05); };
+  assert.equal(G.cinematic.stage, 'waking');
+  assert.equal(G.cinematic.dark, 1);
+  assert.equal(G.queue.length, 0);
+  run.press('ArrowRight'); run.press('Space');
+  advance(2.7);
+  assert.equal(G.cinematic.dark, 0);
+  assert.ok(G.cinematic.blur > 0);
+  assert.equal(G.player.x, G.scenes.room.startX, 'walking is blocked during waking');
+  advance(2);
+  assert.equal(G.cinematic.dark, 1);
+  assert.equal(G.cinematic.blur, 0, 'focus changes while her eyes are closed');
+  advance(1.5);
+  assert.ok(G.cinematic.dark > 0 && G.cinematic.dark < 1);
+  assert.equal(G.cinematic.blur, 0);
+  advance(0.5);
+  assert.equal(G.cinematic, null);
+  const lines = G.queue[0].lines.filter(line => typeof line === 'string').join(' ');
+  assert.match(lines, /pillow.*mattress/);
+  assert.doesNotMatch(lines, /in a hammock/);
+  settle(run);
+  const resumed = boot(run.storage);
+  resumed.press('Enter');
+  assert.equal(resumed.G.cinematic, null, 'resume does not replay waking');
+});
+
+test('every scene labels its routes and travel labels reflect gates and ride destinations', () => {
+  const { G } = start();
+  for (const id of Object.keys(G.scenes)) {
+    G.state.scene = id;
+    assert.ok(G.navigation().length > 0, `navigation labels in ${id}`);
+  }
+  G.state.scene = 'living';
+  const frontDoor = () => G.navigation().find(route => route.exit && route.exit.to === 'court');
+  assert.equal(frontDoor().enabled, false);
+  G.set('year'); G.earn('jar', 435);
+  assert.equal(frontDoor().enabled, true);
+  G.state.scene = 'bus';
+  for (const [ride, label] of [['school', 'Mission Bay High'], ['mall', 'Mission Valley'], ['home', 'Adams Avenue']]) {
+    G.state.ride = ride;
+    assert.equal(G.navigation()[0].text, label);
+  }
+});
+
+test('the family PC records Sarah\'s scholarship without changing her spending money', () => {
+  const run = start();
+  run.G.state.scene = 'living';
+  const h = run.G.scenes.living.hotspots.find(h => h.id === 'computer');
+  run.G.use(h);
+  const lines = run.G.queue[0].lines.filter(line => typeof line === 'string').join(' ');
+  assert.match(lines, /scholarship.*Sarah's name/);
+  assert.match(lines, /River's song lists.*Sky's flyers.*Her school report/);
+  settle(run);
+  assert.equal(run.G.has('computer'), true);
+  assert.equal(run.G.money(), 0);
 });

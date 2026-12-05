@@ -48,6 +48,7 @@
           home: ['A guy in a Taco Bell uniform reading a paperback with no cover. He turns pages like he\'s angry at them.'],
         }[ride(G)]) },
       { id: 'door', name: G => RIDES[ride(G)].door, x: 820, y: 130, w: 110, h: 280, sfx: G => (RIDES[ride(G)].trolley ? 'trolley' : 'bus'),
+        navigation: { label: G => ({ school: 'Mission Bay High', mall: 'Mission Valley', home: 'Adams Avenue' })[ride(G)] },
         use: G => {
           const r = RIDES[ride(G)];
           if (ride(G) === 'home') G.set('evening');
@@ -104,6 +105,7 @@
     ],
     hotspots: [
       { id: 'platform', name: G => (G.flag('mallDone') ? 'Trolley (home)' : 'Trolley platform'), x: 20, y: 160, w: 160, h: 250, sfx: null,
+        navigation: { label: 'Trolley home', enabled: G => G.flag('mallDone') },
         use: G => {
           if (!G.flag('mallDone')) return G.say(['MISSION VALLEY CENTER. The station is so new it still smells like wet concrete.',
             '"Opened last month." Everyone keeps saying that. She keeps hearing it.']);

@@ -180,14 +180,16 @@ Sarah's house <-> Halloran Court <-> Adams Avenue <-> Rolberto's
 ### 1. The house (fictional, Halloran Court)
 A tiny old two-bedroom house. The one bathroom sits between the two bedrooms
 and opens into both.
-- **Sarah's room:** a hammock sagging with stuffed animals; a Discman and a
+- **Sarah's room:** a narrow bed under the window, where she wakes; a hammock
+  that holds only her stuffed animals; a Discman and a
   shoebox of tapes; a Mission Bay High class schedule for 1997–98; a binder of
   freshman notes; a December calendar; a cordless phone.
 - **Shared bathroom:** two doors, one lock that never quite catches; her
   parents' toothbrushes in a mug; condensation on the small window.
 - **Parents' room and living room:** a woven tapestry, incense holder, beaded
   curtain, macramé plant hanger, old records, hand-thrown ceramic mug, a jar of
-  loose change (bus fare).
+  loose change (bus fare); a beige family PC bought with Sarah's scholarship
+  money, called hers but full of everyone's files.
 - **Date clues:** schedule, calendar, a newspaper about the upcoming Super Bowl,
   a transit flyer about the new Mission Valley trolley, a labeled VHS tape.
 
@@ -229,15 +231,21 @@ memory fragments, hip-hop references and inner thoughts.
 
 ## Ending
 Dusk. Sarah sits on the curb outside Kwan's Corner Market with the California
-burrito, still warm through the foil. The streetlights come on one at a time.
-Through the window of the little house, candlelight, and one of Sky and
-River's records playing a little too loud. She doesn't go in yet.
+burrito, still warm through the foil. Letterbox bars close in and the camera
+pushes in slowly while short lines appear as subtitles. The streetlights come
+on one at a time. Through the window of the little house, one of Sky and
+River's records plays a little too loud; Sky passes the window and waves, and
+Sarah lifts the burrito back. She doesn't go in yet.
 
-A few last thoughts, small and unresolved: the bus she'll take tomorrow, a
-song stuck in her head, the feeling that she has been here before, and that
-she has never really been here at all. It is December 1997. It is also not.
-No explanation, no lesson, no realization put into words. The screen holds on
-her, the streetlight and the burrito until it fades.
+A few last thoughts, small and unresolved: what she owes or will spend
+tomorrow, an echo of her journal entry and the beads, sitting on this same
+curb as a little girl until the streetlights came on because nobody called her
+in, a song stuck in her head, the feeling that she has been here before, and
+that she has never really been here at all. It is December 1997. It is also
+not. Then the porch light clicks on behind her, still with no one calling her
+name, and the camera tilts up to the first star before it fades.
+No explanation, no lesson, no realization put into words. Space or a click
+moves to the next line.
 
 ## Hip-hop references
 Only releases from before December 1997:

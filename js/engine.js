@@ -12,7 +12,7 @@
   resize(); window.addEventListener('resize', resize);
 
   const G = (window.G = {
-    W, H, scenes: {}, mode: 'title', time: 0, state: null, endText: ['Normal Heights'],
+    W, H, scenes: {}, mode: 'title', time: 0, state: null, endText: ['Normal Heights', 'Halloran Court, December 1997'],
     queue: [], notebook: false, notePage: 0, notePages: 1, toast: null, thought: null, mouse: { x: -1, y: -1 }, keys: {},
     fade: { a: 1, target: 1, cb: null }, cinematic: null, idle: 0,
     player: { x: 300, target: null, action: null, walking: false, phase: 0, facing: 1 },
@@ -136,14 +136,15 @@
   const updateTitleControls = () => { newGameButton.hidden = G.mode !== 'title' || !resumeAvailable; };
   newGameButton.addEventListener('click', () => { AU.init(); start(true); });
 
-  let choiceRows = [];
+  let choiceRows = [], navigationRows = [];
+  const skipCinematic = () => { const s = scene(); if (s && s.skip) s.skip(G); };
   function click(x, y) {
     AU.init();
     if (inR(UI.music, x, y)) { AU.setMusic(!AU.music); return; }
     if (inR(UI.sfx, x, y)) { AU.setSfx(!AU.sfx); return; }
     if (G.mode === 'title') { start(false); return; }
     if (G.mode === 'end') return;
-    if (G.cinematic) return;
+    if (G.cinematic) { skipCinematic(); return; }
     if (inR(UI.note, x, y)) { G.notebook = !G.notebook; return; }
     if (G.notebook) {
       if (G.notePages > 1 && y >= H - 100 && y < H - 75) G.notePage = Math.max(0, Math.min(G.notePages - 1, G.notePage + (x < W / 2 ? -1 : 1)));
@@ -159,6 +160,12 @@
     }
     if (G.queue.length) { advance(); return; }
     if (blocked()) return;
+    const nav = navigationRows.find(r => inR(r, x, y));
+    if (nav) {
+      if (nav.hotspot) walkTo(walkXOf(nav.hotspot), () => use(nav.hotspot));
+      else walkTo(nav.direction === 'left' ? scene().minX : scene().maxX, () => takeExit(nav.exit));
+      return;
+    }
     const h = hit(x, y);
     if (h) walkTo(walkXOf(h), () => use(h));
     else walkTo(x);
@@ -188,7 +195,7 @@
       return;
     }
     if (G.mode === 'end') { if (k === 'KeyR') start(true); return; }
-    if (G.cinematic) return;
+    if (G.cinematic) { if (k === 'Space' || k === 'Enter' || k === 'KeyE') skipCinematic(); return; }
     if (k === 'KeyN') { G.notebook = !G.notebook; return; }
     if (k === 'Escape') { G.notebook = false; return; }
     if (G.notebook && (k === 'ArrowLeft' || k === 'ArrowRight')) {
@@ -214,6 +221,13 @@
   window.addEventListener('blur', () => { G.keys = {}; });
 
   // ---------- update ----------
+  function takeExit(exit) {
+    if (!exit.enabled || exit.enabled(G)) G.goto(exit.to, exit.x);
+    else {
+      const why = typeof exit.why === 'function' ? exit.why(G) : exit.why;
+      if (why && (!G.thought || G.thought.text !== why)) G.think(why, 3.5);
+    }
+  }
   let saveTimer = 0;
   function update(dt) {
     G.time += dt;
@@ -251,13 +265,7 @@
     G.state.x = P.x;
     if (P.walking && !blocked() && s.exits) {
       const exit = P.x <= s.minX ? s.exits.left : P.x >= s.maxX ? s.exits.right : null;
-      if (exit) {
-        if (!exit.enabled || exit.enabled(G)) G.goto(exit.to, exit.x);
-        else {
-          const why = typeof exit.why === 'function' ? exit.why(G) : exit.why;
-          if (why && (!G.thought || G.thought.text !== why)) G.think(why, 3.5);
-        }
-      }
+      if (exit) takeExit(exit);
     }
     // Scene thoughts surface one at a time when Sarah lingers.
     G.idle = blocked() || G.thought ? 0 : G.idle + dt;
@@ -289,19 +297,59 @@
     c.fillStyle = fill; c.fillRect(x, y, w, h);
     if (stroke) { c.strokeStyle = stroke; c.lineWidth = 1.5; c.strokeRect(x + 4, y + 4, w - 8, h - 8); }
   }
-  function label(str, x, y) {
+  function label(str, x, y, enabled = true) {
     c.font = font(16); const w = c.measureText(str).width + 18;
     x = Math.max(6, Math.min(W - w - 6, x - w / 2));
     panel(x, y - 22, w, 28, 'rgba(18,14,22,0.78)');
-    A.text(c, '#f4ead6', str, x + 9, y - 3, 16);
+    A.text(c, enabled ? '#f4ead6' : '#a99d8c', str, x + 9, y - 3, 16);
+    return { x, y: y - 22, w, h: 28 };
+  }
+  G.navigation = () => {
+    const s = scene(), routes = [];
+    for (const direction of ['left', 'right']) {
+      const exit = s.exits && s.exits[direction];
+      if (!exit) continue;
+      const target = G.scenes[exit.to];
+      const text = typeof target.name === 'function' ? target.name(G) : target.name;
+      routes.push({ text: direction === 'left' ? '< ' + text : text + ' >',
+        x: direction === 'left' ? 110 : W - 110, y: H - 14, exit, direction,
+        enabled: !exit.enabled || exit.enabled(G) });
+    }
+    for (const h of visibleHotspots()) {
+      if (!h.navigation) continue;
+      const n = h.navigation;
+      routes.push({ text: typeof n.label === 'function' ? n.label(G) : n.label,
+        x: h.x + h.w / 2, y: Math.max(76, h.y - 12), hotspot: h,
+        enabled: !n.enabled || n.enabled(G) });
+    }
+    return routes;
+  };
+  function drawNavigation() {
+    navigationRows = [];
+    if (G.cinematic || G.notebook) return;
+    for (const route of G.navigation()) {
+      navigationRows.push({ ...route, ...label(route.text + (route.enabled ? '' : ' (later)'), route.x, route.y, route.enabled) });
+    }
   }
   function drawPrompts() {
     if (blocked()) { cv.style.cursor = 'default'; return; }
     const h = hit(G.mouse.x, G.mouse.y);
-    cv.style.cursor = h ? 'pointer' : 'default';
+    const nav = navigationRows.some(r => inR(r, G.mouse.x, G.mouse.y));
+    cv.style.cursor = h || nav ? 'pointer' : 'default';
+    if (nav) return;
     if (h) { label(name(h), G.mouse.x, G.mouse.y - 14); return; }
     const n = nearest();
-    if (n && P.target == null) label('[E] ' + name(n), P.x, scene().floorY - 224);
+    if (n && P.target == null) {
+      const text = '[E] ' + name(n);
+      c.font = font(16);
+      const w = c.measureText(text).width + 18;
+      const x = Math.max(6, Math.min(W - w - 6, P.x - w / 2));
+      let y = scene().floorY - 224;
+      for (const r of navigationRows) {
+        if (x < r.x + r.w && x + w > r.x && y - 22 < r.y + r.h && y + 6 > r.y) y = r.y - 12;
+      }
+      label(text, P.x, y);
+    }
   }
   function toggleBtn(r, on, text) {
     panel(r.x, r.y, r.w, r.h, 'rgba(18,14,22,0.6)');
@@ -413,6 +461,7 @@
     drawAudioUI();
   }
   function render() {
+    navigationRows = [];
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
     if (G.mode === 'title') drawTitle();
@@ -420,15 +469,22 @@
     else {
       const s = scene();
       c.save();
+      const waking = G.cinematic && G.cinematic.stage === 'waking' ? G.cinematic : null;
+      if (waking) c.filter = `blur(${waking.blur}px)`;
+      // Optional camera: zoom z around (x, y), then shift the view down by dy to look up.
+      const cam = s.camera && s.camera(G);
+      c.save();
+      if (cam) { c.translate(cam.x, cam.y); c.scale(cam.z, cam.z); c.translate(-cam.x, -cam.y + (cam.dy || 0)); }
       s.draw(c, G);
       if (!s.hidePlayer || !s.hidePlayer(G)) A.player(c, P.x, s.floorY, P.facing, P.phase, P.walking, { beads: G.flag('beads') });
       if (s.front) s.front(c, G);
       if (s.light) s.light(c, G);
+      c.restore();
       A.post(c, W, H);
       c.restore();
       if (s.over) s.over(c, G);
-      drawPrompts();
-      drawUI();
+      if (waking) { c.fillStyle = `rgba(0,0,0,${waking.dark})`; c.fillRect(0, 0, W, H); }
+      else if (!G.cinematic) { drawNavigation(); drawPrompts(); drawUI(); }
     }
     if (G.fade.a > 0) { c.fillStyle = `rgba(0,0,0,${G.fade.a})`; c.fillRect(0, 0, W, H); }
     if (G.mode === 'play') { drawThought(); drawDialogue(); if (G.notebook) drawNotebook(); drawToast(); }

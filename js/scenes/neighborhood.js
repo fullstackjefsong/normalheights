@@ -6,13 +6,31 @@
   const ENDING = G => [
     'The foil is still warm.',
     G.flag('owesKwan') ? 'Tomorrow she owes Mr. Kwan.' : 'Tomorrow, the bus again. Exact change.',
-    'Through the window, one of their records, a little too loud. She knows every word of it.',
+    G.val('wrote') === 'ocean' ? 'A place where you belong. She wrote the ocean. Cold sand. Nobody looking.'
+      : 'A place where you belong. The page is still blank in her binder. "See me if you want to talk!"',
+    G.flag('beads') ? 'One of River\'s beads is still caught in her hair. She leaves it.'
+      : 'Her hair still smells like this morning\'s incense.',
+    'Through the window, one of their records, a little too loud. She knows every word.',
+    'Sky passes the window and lifts a hand. Sarah lifts the burrito. Sky laughs.',
+    'When she was little, she sat on this curb until the streetlights came on.',
+    'Nobody ever called her in. They trusted her. She waited anyway.',
     '"93 \'til infinity" in her head. Or maybe it\'s the record. Both, kind of.',
     'She has been here before.',
     'She has never really been here at all.',
     'It is December 1997.',
     'It is also not.',
   ];
+  const LEAD = 4, BEAT = 4.8;
+  const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+  const ending = G => (G.cinematic && G.cinematic.stage === 'ending' ? G.cinematic : null);
+  const startEnding = G => {
+    const lines = ENDING(G), at = i => LEAD + i * BEAT;
+    const porch = at(lines.length) + 0.5;
+    G.cinematic = { stage: 'ending', t: 0, lines, porch, done: porch + 7.5,
+      sky: at(lines.findIndex(l => l.startsWith('Sky passes'))),
+      lights: [1.5, at(lines.findIndex(l => l.startsWith('When she was little'))) + 2.6, at(lines.length - 4) + 1] };
+    G.state.x = 700;
+  };
   G.scenes.court = {
     id: 'court', name: 'Halloran Court', floorY: 470, minX: 60, maxX: 905, startX: 150,
     mood: G => (eve(G) ? 'dusk' : 'street'),
@@ -34,11 +52,39 @@
       ]);
     },
     update(G, dt) {
-      const cin = G.cinematic; if (!cin || cin.stage !== 'ending') return;
+      const cin = ending(G); if (!cin) return;
+      const before = cin.t;
       cin.t += dt;
-      const lines = cin.lines, k = Math.floor((cin.t - 3) / 5);
-      if (k >= 0 && k < lines.length && cin.shown !== k) { cin.shown = k; G.think(lines[k], 4.6); }
-      if (k >= lines.length + 1 && !cin.done) { cin.done = true; G.end(); }
+      const crossed = at => before < at && cin.t >= at;
+      if (cin.lights.some(crossed)) AU.play('switch');
+      if (crossed(cin.porch)) { AU.play('switch'); AU.setMood('end'); }
+      if (cin.t >= cin.done && !cin.ended) { cin.ended = true; G.end(); }
+    },
+    skip(G) {
+      const cin = ending(G); if (!cin || cin.ended) return;
+      const i = Math.floor((cin.t - LEAD) / BEAT) + 1;
+      cin.t = Math.max(cin.t, Math.min(cin.porch, LEAD + Math.max(0, i) * BEAT));
+    },
+    camera(G) {
+      const cin = ending(G); if (!cin) return null;
+      return { x: 700, y: 400, z: 1 + 0.2 * smooth(cin.t / cin.porch), dy: 110 * smooth((cin.t - cin.porch - 1.5) / 5) };
+    },
+    over(c, G) {
+      const cin = ending(G); if (!cin) return;
+      const bar = 64 * smooth(cin.t / 2.5);
+      A.rect(c, '#000', 0, 0, 960, bar); A.rect(c, '#000', 0, 540 - bar, 960, bar);
+      const i = Math.floor((cin.t - LEAD) / BEAT), line = cin.lines[i];
+      if (!line) return;
+      const u = cin.t - LEAD - i * BEAT;
+      c.globalAlpha = Math.min(1, u / 0.7, (BEAT - u) / 0.6);
+      c.font = `19px ${A.FONT}`;
+      if (c.measureText(line).width < 880) A.text(c, '#ecdcc4', line, 480, 514, 19, 'center');
+      else {
+        const words = line.split(' '), half = Math.ceil(words.length / 2);
+        A.text(c, '#ecdcc4', words.slice(0, half).join(' '), 480, 500, 19, 'center');
+        A.text(c, '#ecdcc4', words.slice(half).join(' '), 480, 526, 19, 'center');
+      }
+      c.globalAlpha = 1;
     },
     hidePlayer: G => !!G.cinematic,
     thoughts: [
@@ -47,6 +93,7 @@
     ],
     hotspots: [
       { id: 'house', name: 'Front door', x: 120, y: 230, w: 60, h: 170, sfx: 'door',
+        navigation: { label: 'Home', enabled: G => !eve(G) },
         use: G => (eve(G) ? G.think('Not yet.', 3) : G.goto('living', 860)) },
       { id: 'sky', name: 'Sky', x: 260, y: 330, w: 90, h: 140, visible: G => !eve(G), sfx: null,
         use: G => G.say(['Sky is humming again. Om, low and long.', 'The man across the street is watching. Sarah doesn\'t look at the man.']) },
@@ -96,11 +143,16 @@
             ] }]);
         } },
       { id: 'curb', name: 'The curb', x: 640, y: 420, w: 120, h: 60, visible: G => G.flag('burrito') && !G.cinematic, sfx: 'cloth',
-        use: G => { G.cinematic = { stage: 'ending', t: 0, lines: ENDING(G) }; G.state.x = 700; } },
+        use: G => startEnding(G) },
     ],
     draw(c, G) {
-      const e = eve(G);
+      const e = eve(G), cin = ending(G);
       A.sky(c, e); A.wires(c, 64);
+      if (cin && cin.t > cin.porch + 2) {
+        c.globalAlpha = smooth((cin.t - cin.porch - 2) / 3);
+        A.glow(c, 560, 70, 16, 'rgba(255,245,220,0.7)'); A.circ(c, '#fff8e8', 560, 70, 1.6);
+        c.globalAlpha = 1;
+      }
       A.palm(c, 610, 300, 230); A.palm(c, 930, 300, 190);
       A.street(c);
       // Sarah's house
@@ -109,6 +161,16 @@
       A.rect(c, 'rgba(255,255,255,0.12)', 30, 210, 40, 120);
       A.rect(c, '#5a7a7a', 124, 236, 52, 168);
       A.rect(c, e ? '#e8b060' : '#2a3a4a', 196, 220, 40, 50); A.rect(c, '#e8dcc0', 194, 218, 44, 4);
+      if (cin && cin.t > cin.sky && cin.t < cin.sky + BEAT) {
+        // Sky's silhouette crosses the lit window and waves.
+        const u = cin.t - cin.sky, sx = u < 1 ? 186 + 30 * smooth(u) : u < 3.6 ? 216 : 216 + 34 * smooth((u - 3.6) / 1);
+        c.save(); c.beginPath(); c.rect(196, 220, 40, 50); c.clip();
+        A.ell(c, '#4a2e2a', sx, 268, 15, 14); A.circ(c, '#4a2e2a', sx, 244, 7);
+        A.ell(c, '#4a2e2a', sx - 2, 250, 9, 10);
+        if (u > 1.3 && u < 3.6) A.line(c, '#4a2e2a', 4, [sx + 9, 262, sx + 15, 246 + Math.sin(u * 7) * 3]);
+        c.restore();
+      }
+      A.rect(c, '#d8cfa8', 144, 222, 12, 9); A.rect(c, '#8a7a5a', 148, 218, 4, 4);
       A.rect(c, '#8a6a4a', 100, 396, 100, 10);
       ['#c8503a', '#e0b040', '#3a8a8a', '#8a4a9a', '#e8e0d0'].forEach((col, i) => A.poly(c, col, [12 + i * 22, 176, 30 + i * 22, 178, 21 + i * 22, 192]));
       A.line(c, '#888', 1, [52, 196, 52, 230]); for (let i = 0; i < 4; i++) A.rect(c, '#b8b8b0', 44 + i * 5, 230, 2, 18 + i * 3);
@@ -145,7 +207,6 @@
       // streetlight
       A.rect(c, '#4a4a4a', 660, 150, 6, 254); A.rect(c, '#4a4a4a', 660, 150, 40, 5); A.rect(c, '#ddd', 690, 154, 16, 6);
       if (e && !G.cinematic) A.person(c, 96, 404, { skin: '#dcae8a', hair: '#7a5a3a', long: true, beard: true, top: '#6a7a5a', pants: '#5a5a7a', scale: 0.8 });
-      A.routeLabels(c, e ? null : 'Home', 'Adams Avenue');
     },
     front(c, G) {
       if (G.cinematic) A.sitting(c, 700, 470, 1, { beads: G.flag('beads'), burrito: true });
@@ -153,10 +214,11 @@
     light(c, G) {
       if (!eve(G)) return;
       A.dusk(c);
-      const t = G.cinematic ? G.cinematic.t : 99;
+      const cin = ending(G), t = cin ? cin.t : 99, lights = cin ? cin.lights : [0, 0, 0];
       A.glow(c, 216, 245, 70, 'rgba(255,170,80,0.45)');
       A.glow(c, 800, 300, 90, 'rgba(255,220,140,0.25)');
-      [[698, 158, 1], [40, 150, 9], [940, 150, 17]].forEach(([x, y, at]) => { if (t > at) A.glow(c, x, y, 120, 'rgba(255,200,120,0.4)'); });
+      [[698, 158], [40, 150], [940, 150]].forEach(([x, y], i) => { if (t > lights[i]) A.glow(c, x, y, 120, 'rgba(255,200,120,0.4)'); });
+      if (cin && t > cin.porch) A.glow(c, 150, 230, 95, 'rgba(255,214,150,0.55)');
       for (let r = 0; r < 2; r++) for (let k = 0; k < 4; k++) if ((r + k) % 3) A.glow(c, 418 + k * 60, 168 + r * 70, 40, 'rgba(255,190,100,0.25)');
     },
   };
@@ -184,6 +246,7 @@
       { id: 'boxes', name: 'Newspaper boxes', x: 465, y: 330, w: 70, h: 80, sfx: 'paper',
         use: G => G.say(['Union-Tribune. The Reader, free. She takes a Reader for the movie times, out of habit, and never looks at them.']) },
       { id: 'busstop', name: G => (eve(G) ? 'Bus stop' : 'Bus stop (school)'), x: 560, y: 250, w: 140, h: 220, sfx: null,
+        navigation: { label: 'Bus to Mission Bay High', enabled: G => !eve(G) },
         use: G => {
           if (eve(G)) return G.say(['She just got off that bus. Her legs still feel like they\'re moving.']);
           if (!G.flag('kidAsked')) {
@@ -200,13 +263,14 @@
             g => { g.spend('fare1', 100); g.state.ride = 'school'; g.goto('bus', 480); }]);
         } },
       { id: 'rolbertos', name: 'Rolberto\'s', x: 740, y: 220, w: 190, h: 190, sfx: G => (eve(G) ? 'door' : 'examine'),
+        navigation: { label: 'Rolberto\'s', enabled: eve },
         use: G => (eve(G) ? G.goto('rolbertos', 120)
           : G.say(['Rolberto\'s. Even this early the smell reaches the bus stop: grill, onions, something frying.', 'Later. She\'ll come back later.'])) },
     ],
     draw(c, G) {
       const e = eve(G);
       A.sky(c, e); A.wires(c, 50);
-      A.palm(c, 520, 260, 200);
+      A.palm(c, 520, 404, 330);
       A.street(c);
       const shop = (x, w, wall, sign, signCol, txt, txtCol) => {
         A.rect(c, wall, x, 150, w, 254); A.rect(c, sign, x, 150, w, 44);
@@ -233,7 +297,6 @@
       A.text(c, '#2a6a3a', 'BURRITOS · TACOS', 789, 352, 10, 'center');
       // streetlight
       A.rect(c, '#4a4a4a', 708, 140, 6, 264); A.rect(c, '#4a4a4a', 676, 140, 38, 5); A.rect(c, '#ddd', 674, 144, 16, 6);
-      A.routeLabels(c, 'Halloran Court', null);
     },
     light(c, G) {
       if (!eve(G)) return;

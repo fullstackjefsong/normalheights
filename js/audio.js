@@ -187,6 +187,7 @@
     coins: t => [0, 0.06, 0.13, 0.17].forEach((d, i) => { tone(t + d, 2600 + i * 310, 0.18, { vol: 0.03 }); tone(t + d, 4100 - i * 200, 0.12, { vol: 0.015 }); }),
     door: t => { noise(t, 0.1, { vol: 0.22, type: 'lowpass', f: 500 }); tone(t, 95, 0.15, { vol: 0.1 }); noise(t + 0.25, 0.08, { vol: 0.15, type: 'lowpass', f: 400 }); },
     screen: t => { [0, 0.5].forEach(d => noise(t + d, 0.3, { vol: 0.08, f: 1200, q: 5, a: 0.05 })); noise(t + 0.9, 0.05, { vol: 0.2, type: 'lowpass', f: 600 }); },
+    switch: t => { noise(t, 0.025, { vol: 0.18, f: 2000, q: 4 }); noise(t + 0.06, 0.02, { vol: 0.1, f: 1400, q: 4 }); },
     lock: t => [0, 0.09, 0.2].forEach(d => { noise(t + d, 0.03, { vol: 0.2, f: 2400, q: 5 }); }),
     chime: t => [88, 84, 91, 86].forEach((m, i) => tone(t + i * 0.22, mtof(m), 1.4, { vol: 0.02, type: 'triangle' })),
     phone: t => { tone(t, 350, 1.6, { vol: 0.03 }); tone(t, 440, 1.6, { vol: 0.03 }); },

@@ -43,6 +43,7 @@
             ] }]);
         } },
       { id: 'door', name: 'Room 114', x: 720, y: 200, w: 90, h: 210, sfx: 'door',
+        navigation: { label: 'Room 114', enabled: G => !G.flag('classDone') },
         use: G => {
           if (G.flag('classDone')) return G.say(['Room 114 is empty now. Somebody else\'s class is coming.']);
           G.goto('classroom', 480);
@@ -109,6 +110,7 @@
           ] }]);
         } },
       { id: 'teacher', name: 'Ms. Alvarez', x: 90, y: 200, w: 130, h: 220, sfx: 'talk',
+        navigation: { label: 'Hallway after the bell', enabled: G => G.flag('wrote') },
         use: G => {
           if (!G.flag('wrote')) return G.say(['Ms. Alvarez smiles at her over a San Diego Zoo mug. "Take your time."']);
           if (G.flag('classDone')) return G.say(['Ms. Alvarez is erasing the board.']);
@@ -185,6 +187,7 @@
           ? 'The lunch line. Rectangle pizza and corn. Nobody in line looks at anyone\'s card. She checks anyway.'
           : 'The lunch line, rectangle pizza and corn. The free-lunch form is still in her binder. Folded small.']) },
       { id: 'busstop', name: G => (G.flag('lunchDone') ? 'Bus stop (after school)' : 'Bus stop'), x: 880, y: 200, w: 80, h: 230, sfx: null, walkX: 905,
+        navigation: { label: 'Ride to Mission Valley', enabled: G => G.flag('lunchDone') },
         use: G => {
           if (!G.flag('lunchDone')) return G.say(['The bus stop out front. Not yet. Lunch is only forty minutes, it just feels longer.']);
           G.say(['Sixth period, then seventh, a blur. The bell.', 'She doesn\'t want to go home yet. The trolley goes to the mall now. Everyone keeps saying it like it\'s news, because it is.',

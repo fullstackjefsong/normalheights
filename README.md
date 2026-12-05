@@ -11,6 +11,10 @@ Valley, and a California burrito on the way home.
 There's no combat and no score. It's a game about nostalgia, teenage melancholy,
 and the feeling of being slightly out of place, with a lo-fi boom-bap soundtrack.
 
+The opening follows Sarah waking in her bed: darkness, a blurred glimpse of
+the room, another blink, then focus. The hammock holds her toys. In the front
+room, a shared family PC was bought with her scholarship money.
+
 ## Play
 
 Open `index.html` in a browser, or serve the folder with any static server.
@@ -26,6 +30,8 @@ Open `index.html` in a browser, or serve the folder with any static server.
 
 Progress saves automatically in the browser. A full playthrough takes about
 20–30 minutes.
+Destination labels mark scene exits and travel hotspots. Click a label to walk
+there; dimmed labels marked "(later)" keep the same progression requirements.
 
 ## Technical overview
 
@@ -53,9 +59,16 @@ tests/                    node:test playthrough and title tests
   `{ id, name, floorY, minX, maxX, mood, hotspots, exits, thoughts, draw, light, front, update, onEnter, hidePlayer }`.
   Walking past `minX` or `maxX` uses an exit. An exit can be gated with
   `enabled(G)`; when it's closed, its `why` appears as a thought.
+  The opening uses a timed cinematic, with blurred scene rendering and a
+  darkness overlay; it does not replay when resuming a completed intro.
+  A scene may also provide `camera(G)` (`{ x, y, z, dy }` for zoom and tilt),
+  `over(c, G)` for screen-space overlays, and `skip(G)` so Space or a click
+  advances a cinematic. The ending uses all three for its letterboxed shot.
 - **Hotspots** have a rectangle, a name (string or function), an optional
   `visible(G)` and a `use(G)` handler. Click to walk there and use it, or press
   E near it.
+  Travel hotspots declare `navigation: { label, enabled }` so their destination
+  labels use the same interactions as clicking the hotspot itself.
 - **Dialogue** is a queue. `G.say([...])` accepts strings, functions (run when
   reached) and a final `{ choice: [{ text, then }] }`. Text types out; the box
   grows to fit.
