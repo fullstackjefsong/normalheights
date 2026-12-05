@@ -102,7 +102,7 @@ function playToBurrito(run, opts = {}) {
   const g = run.G;
   assert.equal(g.state.scene, 'hallway');
   assert.equal(walk(run, 'right'), false, 'lunch waits for English');
-  use(run, 'locker'); use(run, 'jen', [/mom made/]);
+  use(run, 'locker'); use(run, 'jen', [/my mom's/]);
   use(run, 'office', [/neatly/, /Hand it in/]);
   use(run, 'door'); assert.equal(g.state.scene, 'classroom');
   use(run, 'journal', [/ocean/]); use(run, 'teacher');
@@ -137,7 +137,7 @@ test('a full day, worst-case spending, leaves exactly the price of the burrito',
   G.use(G.scenes.court.hotspots.find(h => h.id === 'curb'));
   const cin = G.cinematic;
   assert.equal(cin.stage, 'ending');
-  assert.ok(cin.lines.includes('Nobody ever called her in. They trusted her. She waited anyway.'));
+  assert.ok(cin.lines.includes('Nobody ever called her in. \"We trust you,\" they said. She waited anyway.'));
   assert.ok(cin.lines.at(-1) === 'It is also not.');
   assert.ok(G.scenes.court.camera(G).z >= 1, 'the ending is framed by a camera');
   run.press('Space');

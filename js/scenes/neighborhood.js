@@ -10,10 +10,10 @@
       : 'A place where you belong. The page is still blank in her binder. "See me if you want to talk!"',
     G.flag('beads') ? 'One of River\'s beads is still caught in her hair. She leaves it.'
       : 'Her hair still smells like this morning\'s incense.',
-    'Through the window, one of their records, a little too loud. She knows every word.',
+    'Through the window, one of their records, a little too loud, and the microwave beeping. She knows every word.',
     'Sky passes the window and lifts a hand. Sarah lifts the burrito. Sky laughs.',
     'When she was little, she sat on this curb until the streetlights came on.',
-    'Nobody ever called her in. They trusted her. She waited anyway.',
+    'Nobody ever called her in. "We trust you," they said. She waited anyway.',
     '"93 \'til infinity" in her head. Or maybe it\'s the record. Both, kind of.',
     'She has been here before.',
     'She has never really been here at all.',
@@ -42,13 +42,13 @@
       if (eve(G) || G.flag('skyMoney')) return;
       G.set('skyMoney');
       G.say([
-        'Sky is cross-legged on a rug under the pepper tree, eyes closed, holding one long low note.',
-        'She opens one eye. "Morning, my love. Did you see the light today? It\'s so honest."',
+        'Sky is on a rug under the pepper tree in her bathrobe, a mug of instant coffee going cold beside her.',
+        'She opens one eye. "Morning, my love! Look at you, up and out. That\'s hard work. That\'s character."',
         g => AU.play('paper'),
-        'She presses something into Sarah\'s hand. Five ones, folded small.',
-        '"For lunch. Something real, okay? Not the plastic stuff."',
+        'She digs in the robe pocket and presses something into Sarah\'s hand. Five ones, folded small.',
+        '"For lunch. I was going to make you something. Tomorrow, for real."',
         g => g.earn('sky', 500),
-        'The eye closes. The note starts again, right where it left off.',
+        'The eye closes again. "Be kind today, okay? Kindness is everything."',
       ]);
     },
     update(G, dt) {
@@ -96,14 +96,18 @@
         navigation: { label: 'Home', enabled: G => !eve(G) },
         use: G => (eve(G) ? G.think('Not yet.', 3) : G.goto('living', 860)) },
       { id: 'sky', name: 'Sky', x: 260, y: 330, w: 90, h: 140, visible: G => !eve(G), sfx: null,
-        use: G => G.say(['Sky is humming again. Om, low and long.', 'The man across the street is watching. Sarah doesn\'t look at the man.']) },
+        use: G => G.say(['Sky reads her horoscope out of yesterday\'s paper. Then Sarah\'s. Then her own again.', 'The man across the street is watching. Sarah doesn\'t look at the man.']) },
       { id: 'river', name: 'River', x: 60, y: 270, w: 70, h: 200, visible: eve, sfx: 'talk',
         use: G => {
-          if (G.flag('riverDusk')) return G.say(['River is on the step with a mug of something with twigs in it. He lifts it at her.']);
+          if (G.flag('riverDusk')) return G.say(['River is on the step with a can of beer, peeling the label off in one long strip. He lifts it at her.']);
           G.set('riverDusk');
           G.say(['River is sitting on the step. "Hey, you. How was school?"', { choice: [
-            { text: '"Good."', then: g => g.say(['"Good," he says, like he believes it.', 'He hugs her. He smells like sawdust and incense.']) },
-            { text: '"I don\'t know. Weird."', then: g => g.say(['River nods for a long time. "Weird is good, Sarah-bean."', 'He hugs her anyway. Or because. He smells like sawdust and incense.']) },
+            { text: '"Good."', then: g => g.say(['"That\'s my girl. You work so hard. We\'re so proud of you." He says it to the street.',
+              'He hugs her. He smells like cigarettes and microwave popcorn.',
+              '"There\'s a Salisbury steak in the freezer if you\'re hungry. Go wild."']) },
+            { text: '"I don\'t know. Weird."', then: g => g.say(['River nods for a long time. "Weird is good, Sarah-bean. We raised you to be weird."',
+              'He hugs her anyway. Or because. He smells like cigarettes and microwave popcorn.',
+              '"There\'s a Salisbury steak in the freezer if you\'re hungry. Go wild."']) },
           ] }]);
         } },
       { id: 'chimes', name: 'Wind chimes', x: 40, y: 200, w: 50, h: 70, sfx: 'chime',
@@ -112,7 +116,7 @@
         use: G => G.say(['FOR RENT. 1 BR. ASK MGR. The banner has been up so long it faded to pink.',
           'Somebody\'s TV. Somebody\'s baby. Normal sounds from inside normal walls.']) },
       { id: 'laundry', name: 'Laundry room', x: 400, y: 300, w: 60, h: 110,
-        use: G => G.say(['The building\'s laundry room. Sky does their wash here with quarters from the jar.', 'Two dryers. One eats quarters. Everybody knows which.']) },
+        use: G => G.say(['The building\'s laundry room. Sarah does their wash here with quarters from the jar. Sunday nights.', 'Two dryers. One eats quarters. Everybody knows which.']) },
       { id: 'couch', name: 'Couch', x: 520, y: 380, w: 130, h: 70, sfx: 'cloth',
         use: G => G.say(['A plaid couch on the curb with a cardboard sign: FREE.', 'It\'s been free for a week.']) },
       { id: 'kwans', name: 'Kwan\'s Corner Market', x: 740, y: 250, w: 110, h: 160, sfx: 'door',
@@ -129,13 +133,14 @@
             { choice: [
               { text: 'Lunchables.', then: g => { g.set('kwanDone'); g.set('snack', 'lunchables'); g.say([
                 'Crackers, turkey circles, cheese squares, each in its own little room.',
-                'In second grade Sky painted her lunchbox with planets. Nobody wanted to trade for anything in it.',
-                h => h.addClue('lunchbox', 'Second grade. The planet lunchbox. Nobody traded.'),
+                'In second grade Sky painted her lunchbox with planets. Everybody said it was beautiful. Most days there was nothing in it.',
+                'She told the other kids she\'d eaten at home. They believed her. They were seven.',
+                h => h.addClue('lunchbox', 'Second grade. The planet lunchbox. Mostly empty. "I ate at home."'),
                 'She says, "It\'s for a thing." There isn\'t a thing.']);
                 pay('Lunchables', 200)(g); } },
               { text: 'Trail mix.', then: g => { g.set('kwanDone'); g.set('snack', 'trail'); g.say([
-                'Trail mix. The same raisins and peanuts as the co-op, in a bag with a cartoon squirrel.',
-                '"Healthy," Mr. Kwan says. She nods, like she picked it.']);
+                'Trail mix, in a bag with a cartoon squirrel. HEALTHY, it says, in green.',
+                '"Healthy," Mr. Kwan says. She nods, like that was the reason.']);
                 pay('Trail mix', 100)(g); } },
               { text: '"Just looking."', then: g => { g.set('kwanDone'); g.set('snack', 'none'); g.say([
                 '"Okay, okay." He goes back to his crossword.',
@@ -240,7 +245,7 @@
           'Nobody ever really stopped her.']) },
       { id: 'records', name: 'Folk Arts Rare Records', x: 220, y: 200, w: 160, h: 200,
         use: G => G.say(['Folk Arts Rare Records. Old 78s in the window and a hand-lettered sign.',
-          'River knows the man inside by name. River knows everybody by name.']) },
+          'River knows the man inside by name. He still owes him for a Coltrane he took home "to listen to first."']) },
       { id: 'payphone', name: 'Payphone', x: 400, y: 260, w: 50, h: 150, sfx: 'phone',
         use: G => G.say(['She picks up the receiver just to hear the dial tone.', 'It sounds exactly like she remembers. She hangs up before she can think about who she\'d call.']) },
       { id: 'boxes', name: 'Newspaper boxes', x: 465, y: 330, w: 70, h: 80, sfx: 'paper',
@@ -252,10 +257,10 @@
           if (!G.flag('kidAsked')) {
             G.set('kidAsked');
             return G.say(['Danny from the apartments is at the stop with a Lakers backpack that used to be someone else\'s.',
-              '"Why was your mom singing in the yard like that?"',
+              '"Why\'s your mom always outside in her bathrobe?"',
               { choice: [
                 { text: '"She\'s weird."', then: g => { g.set('kid', 'weird'); g.say(['Danny shrugs. "Oh."', 'That\'s it. That\'s the whole thing.']); } },
-                { text: '"It\'s meditation."', then: g => { g.set('kid', 'meditation'); g.say(['Danny shrugs. "Oh."', 'That\'s it. That\'s the whole thing.']); } },
+                { text: '"She works nights."', then: g => { g.set('kid', 'nights'); g.say(['Danny shrugs. "Oh. My mom too."', 'His mom actually does.']); } },
               ] }]);
           }
           G.say(['She counts her change on the bench before the bus comes. Four quarters. She counts them twice.',

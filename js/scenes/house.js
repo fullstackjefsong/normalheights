@@ -79,7 +79,7 @@
           g => g.dateClue('cd', 'Newest thing I own: Supa Dupa Fly. Came out this summer. Summer \'97.')]) },
       { id: 'binder', name: 'Binder', x: 752, y: 432, w: 90, h: 40, sfx: 'paper',
         use: G => G.say(['Her binder, covered in ballpoint stars and band names written in bubble letters.',
-          'In the front pocket: a free-lunch form in Sky\'s loopy handwriting, never turned in. And a field-trip slip for the aquarium.',
+          'In the front pocket: a free-lunch form she filled out herself, never turned in. And a field-trip slip for the aquarium.',
           'Sky signed the slip with a peace sign. Just the peace sign.',
           g => g.addClue('binder', 'Binder pocket: lunch form. Aquarium slip. The peace sign.')]) },
     ],
@@ -153,7 +153,7 @@
     thoughts: ['Two doors, one bathroom. Everyone knocks on both, every time.'],
     hotspots: [
       { id: 'tub', name: 'Tub', x: 90, y: 200, w: 210, h: 210, sfx: 'cloth',
-        use: G => G.say(['A clawfoot tub with a rust stain under the faucet, and a batik curtain Sky dyed in the yard.',
+        use: G => G.say(['A clawfoot tub with a rust stain under the faucet, and a batik curtain Sky started dyeing in the yard. Half of it is still white.',
           'The hot water lasts about four minutes. She knows the exact four minutes.']) },
       { id: 'mirror', name: 'Mirror', x: 390, y: 90, w: 130, h: 140,
         use: G => G.say(['Her face. Fourteen.',
@@ -162,10 +162,10 @@
           g => g.addClue('mirror', 'Fourteen in the mirror. I keep checking.')]) },
       { id: 'brushes', name: 'Toothbrushes', x: 360, y: 250, w: 70, h: 60, sfx: 'examine',
         use: G => G.say(['Three toothbrushes in a mug that says CLEAN AIR NOW.',
-          'Two are wooden, from the co-op. One is the regular kind from the drugstore, bright blue. Hers.']) },
+          'Two are splayed flat, older than anybody would admit. One is new, bright blue, from the drugstore. Hers. She bought it.']) },
       { id: 'soap', name: 'Soap', x: 470, y: 250, w: 70, h: 60,
-        use: G => G.say(['Peppermint castile soap, the label crowded with tiny words nobody reads.',
-          'Everything in this house smells like peppermint or smoke. At school she smells her sleeve sometimes, to check.']) },
+        use: G => G.say(['A sliver of soap with another sliver pressed onto it, to make one.',
+          'Everything in this house smells like smoke and the space heater. At school she smells her sleeve sometimes, to check.']) },
       { id: 'window', name: 'Small window', x: 600, y: 110, w: 110, h: 110,
         use: G => G.say(['Someone drew a peace sign in the steam on the glass. It\'s already dripping.',
           'She almost wipes it off. She doesn\'t.']) },
@@ -239,8 +239,10 @@
           if (G.flag('askedBraid')) return G.say([G.flag('beads')
             ? 'River tips his head at her braid. "Righteous." She touches it without meaning to.'
             : 'River is tuning the same string for the third time. He catches her looking and grins. She grins back. It\'s easy, for a second.']);
-          G.say(['River is on a floor cushion with his guitar, tuning a string that was already in tune.',
-            '"Morning, Sarah-bean. Hey, I got beads at the swap meet. Want me to braid a couple in? Real quick."',
+          G.say(['River is on a floor cushion with his guitar, still in yesterday\'s shirt, tuning a string that was already in tune.',
+            'A TV dinner tray from last night is on the floor beside him. The corn compartment is untouched.',
+            '"Morning, Sarah-bean. Up before me again. That\'s discipline, man. You get that from us."',
+            '"Hey, I got beads at the swap meet. Want me to braid a couple in? Real quick."',
             { choice: [
               { text: 'Okay.', then: g => { g.set('askedBraid'); g.set('beads'); g.say([
                 g => AU.play('cloth'),
@@ -249,7 +251,7 @@
                 'She checks it in the TV screen. It\'s fine. It\'s fine.']); } },
               { text: 'Not today.', then: g => { g.set('askedBraid'); g.say([
                 '"Cool, cool," he says, a little too quickly.',
-                'He goes back to the string.']); } },
+                'He goes back to the string. "Be kind out there today, okay? That\'s all that matters."']); } },
             ] }]);
         } },
       { id: 'tapestry', name: 'Tapestry', x: 350, y: 80, w: 160, h: 160,
@@ -263,22 +265,24 @@
           'The scholarship letter is tucked under the keyboard. Sarah\'s name. The money went toward this.',
           '"Your computer," Sky called it.',
           'River\'s song lists. Sky\'s flyers. Her school report, somewhere behind them.',
+          'A game of Solitaire is still open from last night. Nobody won.',
           'She moves a coffee mug off the mouse pad.',
           g => g.addClue('computer', 'The PC. My scholarship letter under the keyboard. Everybody\'s files.')]) },
       { id: 'heater', name: 'Space heater', x: 600, y: 360, w: 44, h: 60,
         use: G => G.say(['The space heater ticks and glows. It\'s the only warm square of the house.',
           'In the mornings everybody stands on it, one at a time, like a bus stop.']) },
       { id: 'fridge', name: 'Fridge', x: 650, y: 150, w: 92, h: 256,
-        use: G => G.say(['A chore wheel: SKY. RIVER. SARAH. It never says Mom and Dad. It never has.',
-          'A note in Sky\'s handwriting: "Trust your own rhythm, kiddo." A heart. A spiral.',
-          g => g.addClue('fridge', 'Chore wheel: Sky, River, Sarah. "Trust your own rhythm, kiddo."')]) },
+        use: G => G.say(['A chore wheel: SKY. RIVER. SARAH. It never says Mom and Dad. The arrow hasn\'t moved since August.',
+          'A note in Sky\'s handwriting: "Hard work + kindness = EVERYTHING. So proud of you, kiddo." A heart. A spiral.',
+          'Inside: two Hungry-Man dinners, a squeeze bottle of ranch, half a can of orange soda with foil over the top.',
+          g => g.addClue('fridge', '"Hard work + kindness = EVERYTHING." The chore wheel hasn\'t moved since August.')]) },
       { id: 'flyer', name: 'Flyer', x: 662, y: 290, w: 60, h: 50, sfx: 'paper',
         use: G => G.say(['A flyer under a magnet: THE TROLLEY NOW GOES TO MISSION VALLEY. New stations opened November 23rd.',
           'She remembers when it was new. It is new.',
           g => g.dateClue('flyer', 'Flyer: the trolley goes to Mission Valley now. Opened Nov 23rd. New.')]) },
       { id: 'counter', name: 'Counter', x: 752, y: 290, w: 70, h: 80,
-        use: G => G.say(['Powdered milk, mixed last night so at least it\'s cold. A co-op bag of oats, rolled shut with a clothespin.',
-          'A stack of coupons. Sky says coupons are how they get you. They\'re clipped very neatly.']) },
+        use: G => G.say(['Powdered milk, mixed last night so at least it\'s cold. A box of macaroni and cheese, a jar of Tang, a bag of Doritos rolled shut with a clothespin.',
+          'A stack of coupons, clipped very neatly. She clipped them. Nobody takes them to the store.']) },
       { id: 'jar', name: 'Change jar', x: 822, y: 292, w: 40, h: 50, sfx: null,
         use: G => {
           if (G.paid('jar')) return G.say(['Only pennies left. Pennies are for the jar.']);

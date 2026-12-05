@@ -25,7 +25,7 @@
           if (G.flag('sweater')) return G.say(['Jen is laughing with someone else now. Sarah has a sentence ready, finally. Nobody to say it to.']);
           G.say(['A girl with butterfly clips and a choker. Jen. They had P.E. together. Or will. Or did.', '"Hey. Where\'d you get your sweater?"', { choice: [
             { text: '"Contempo."', then: g => { g.set('sweater', 'contempo'); g.say(['"Oh. Cute." Jen\'s already looking past her.', 'The sweater itches a little more than it did.']); } },
-            { text: '"My mom made it."', then: g => { g.set('sweater', 'mom'); g.say(['"Oh. Cool." Jen nods like that\'s a whole answer.', 'It is, kind of. Then she\'s gone.']); } },
+            { text: '"It was my mom\'s."', then: g => { g.set('sweater', 'mom'); g.say(['"Oh. Vintage. Cool." Jen nods like that\'s a whole answer.', 'It was in a garbage bag by the door, for Goodwill. Then it wasn\'t. Then Jen\'s gone.']); } },
           ] }]);
         } },
       { id: 'formal', name: 'Poster', x: 360, y: 180, w: 90, h: 110,
@@ -86,7 +86,7 @@
   };
   const slipDone = (G, lines) => {
     G.set('office');
-    G.say(lines.concat(['Behind it, folded small: the free-lunch form. Sky filled it out in purple pen.', 'There\'s a boy right behind her in line.', { choice: [
+    G.say(lines.concat(['Behind it, folded small: the free-lunch form. Every line in her handwriting. Sky signed the bottom without reading it.', 'There\'s a boy right behind her in line.', { choice: [
       { text: 'Hand it in.', then: g => { g.set('lunchForm', 'in'); g.say(['She slides it across face down. The secretary takes it without looking up. "Thank you, hon."', 'That\'s all. It took two seconds.']); } },
       { text: 'Not today.', then: g => { g.set('lunchForm', 'kept'); g.say(['She folds it smaller and puts it back.']); } },
     ] }]));
@@ -105,7 +105,7 @@
         use: G => {
           if (G.flag('wrote')) return G.say([G.val('wrote') === 'ocean' ? 'The ocean, in her handwriting. It looks smaller on paper.' : 'The page is still blank. It doesn\'t look empty. It looks careful.']);
           G.say(['Describe a place where you belong.', 'The pencil sits there. Around her, everybody is already writing.', { choice: [
-            { text: 'Write about the ocean.', then: g => { g.set('wrote', 'ocean'); g.say(['The ocean, early, before anyone\'s there. Cold sand. Nobody looking at you.', 'Sky took her there before sunrise for solstices. She doesn\'t write that part.']); } },
+            { text: 'Write about the ocean.', then: g => { g.set('wrote', 'ocean'); g.say(['The ocean, early, before anyone\'s there. Cold sand. Nobody looking at you.', 'Sky and River used to leave her on the sand all afternoon while they played music with their friends up by the wall. She doesn\'t write that part.']); } },
             { text: 'Write nothing.', then: g => { g.set('wrote', 'nothing'); g.say(['She writes the date. Then she writes nothing, very neatly, for fifteen minutes.']); } },
           ] }]);
         } },
@@ -172,13 +172,14 @@
         use: G => {
           if (G.flag('lunchDone')) return G.say(['The girls are talking about a party. She laughs where they laugh, a half-second late.']);
           const opts = [
-            { text: 'The tofu sandwich.', then: g => eat(g, 'tofu', ['Sky\'s tofu sandwich on bread River baked. Sprouts. It\'s good, honestly.', 'One of the girls looks at it, then doesn\'t. Nobody says anything. She hears it anyway.']) },
-            { text: 'Leave it in the bag.', then: g => eat(g, 'bag', ['She leaves the sandwich in her backpack and holds a juice box she didn\'t open.', 'Nobody notices she isn\'t eating. She does.']) },
+            { text: '"I ate already."', then: g => eat(g, 'none', ['"I ate already," she says. Nobody asked.',
+              'Next to her, a girl unwraps a sandwich cut into triangles, crusts off. There\'s a note on the napkin in her mom\'s handwriting.',
+              'The girl crumples it without reading it.']) },
           ];
           if (G.val('lunchForm') === 'in') opts.unshift({ text: 'A tray from the lunch line.', then: g => eat(g, 'tray', ['Rectangle pizza, corn, a carton of milk. The lady at the register just nods her through.',
             'She sits with the tray on her knees. Hot food. She hadn\'t noticed how hungry she was.']) });
           if (G.val('snack') === 'lunchables') opts.unshift({ text: 'The Lunchables.', then: g => eat(g, 'lunchables', ['Crackers, ham, cheese, stacked the right way. Store-bought, in its little tray.',
-            'It tastes like being nine and wanting this so badly. It tastes like plastic, a little.', 'She eats every cracker.']) });
+            'It tastes like being nine and wanting this so badly. It tastes like plastic, a little.', 'She eats every cracker.', 'One of the girls says, "My mom never lets me get those." She says it like a complaint.']) });
           G.say(['Three girls on the planter edge. One of them scoots over without stopping her story. There\'s room.',
             'Sarah sits. Somebody\'s talking about Leonardo DiCaprio. She nods.', { choice: opts }]);
         } },

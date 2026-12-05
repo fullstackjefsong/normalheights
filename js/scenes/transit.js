@@ -7,8 +7,8 @@
     home: { name: 'The trolley, then the bus, home', to: 'adams', x: 620, door: 'Pull the cord', trolley: false },
   };
   const ECHO = {
-    school: G => (G.val('kid') === 'weird' ? 'Three stops later she\'s still thinking of better answers. "It\'s like praying." "She\'s from Ohio."'
-      : 'Three stops later she\'s still thinking of better answers. "She\'s just like that." "Everybody\'s mom does something."'),
+    school: G => (G.val('kid') === 'weird' ? 'Three stops later she\'s still thinking of better answers. "She\'s sick." "She works from home."'
+      : 'Three stops later she\'s still thinking about it. Danny\'s mom wears a uniform. Danny will figure it out.'),
     mall: G => ({ peace: 'Sky\'s peace sign is in a stack in the office now. Somebody will hold it up. Maybe not.',
       forged: 'Sky\'s name, in her handwriting. It looked so normal.',
       kept: 'The aquarium slip is still in her binder. She can feel it there.' })[G.val('slip')] || 'Mission Valley. She used to think the trolley went all the way to Mexico. It does, just not from here.',
@@ -32,8 +32,8 @@
     hotspots: [
       { id: 'window', name: 'Window', x: 40, y: 110, w: 360, h: 160,
         use: G => G.say({
-          school: ['Palm trees, a freeway, a strip of Mission Bay going by, flat and gray-blue.', 'A birthday party at the beach, years ago. The other parents watching hers. She was six. She noticed.',
-            g => g.addClue('beach', 'A birthday at the beach. The other parents watching mine.')],
+          school: ['Palm trees, a freeway, a strip of Mission Bay going by, flat and gray-blue.', 'A birthday party at the beach, years ago. She was six. Everybody got picked up. Somebody else\'s mom drove her home and didn\'t ask anything.',
+            g => g.addClue('beach', 'A birthday at the beach. Somebody else\'s mom drove me home.')],
           mall: ['Mission Valley slides by: freeway, hills, a hotel shaped like a hotel.', 'The trolley is so new the seats still smell like the factory.'],
           home: ['The sky is going pink, then purple. Every streetlight comes on a second before she\'s ready for it.'],
         }[ride(G)]) },
@@ -115,9 +115,9 @@
         } },
       { id: 'toys', name: 'Toy store window', x: 200, y: 230, w: 92, h: 140,
         use: G => G.say(['A Barbie Dream House in the window, pink all the way up.',
-          'When she was six she asked for one Barbie. She got a wooden doll River carved, and a talk about plastic.',
-          'She said thank you. She meant it, kind of. She still has the doll.',
-          g => g.addClue('doll', 'Six. Asked for a Barbie. Got the wooden doll. Said thank you.')]) },
+          'When she was six she asked for one Barbie. She got a long talk about how toys are just stuff and love is what matters.',
+          'That weekend River came home with a bread machine from a yard sale. It\'s still in the box.',
+          g => g.addClue('doll', 'Six. Asked for a Barbie. Got a talk about love. The bread machine is still in the box.')]) },
       { id: 'store', name: 'Clothing store', x: 300, y: 200, w: 180, h: 210, sfx: 'cloth',
         use: G => {
           if (G.flag('fitting')) return G.say(['The baby tee is back on the rack where it was. You can\'t even tell.']);

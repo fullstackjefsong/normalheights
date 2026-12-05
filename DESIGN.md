@@ -17,50 +17,56 @@ Mood: nostalgia, teenage melancholy and confusion, quiet alienation. English
 only.
 
 ## Emotional arc
-Sarah's parents are counterculture people who never quite acted like parents.
-They want to be called by their first names. They treat her as a small adult
-and a fellow free spirit, not a child to be guided. Rules, routines and
-"normal" are things they look down on. To them, being different is a virtue.
+Sarah's parents, Sky and River, are not the earnest, home-cooking kind of
+hippies. They are meek, lazy, and in many ways still kids themselves, people
+who never quite agreed to grow up. That is why they live where they do, in the
+poorest corner of Normal Heights. Dinner is a TV dinner or whatever is in the
+freezer; the counter holds boxed macaroni, Tang and Doritos.
 
-Sarah wanted the opposite: ordinary things. A lunch from the store instead of
-carob and sprouts. Clothes from the mall. A bedtime. Parents who looked like
-everyone else's parents at the school gate. Each time she reached for normal,
-they gently steered her back to being special, which in practice meant weird.
-She learned to be odd before she could choose it.
+They talk like wonderful parents. "Hard work and kindness are everything."
+"We're so proud of you." "We trust you." They say it warmly and often, and
+they mean it in the moment. In practice Sarah packs nothing because there is
+nothing, fills out her own forms, clips the coupons, does the laundry, and
+waits on the curb because nobody calls her in. The praise and the neglect
+arrive together, in the same voice, and nobody ever points at the gap.
+
+That gap is the source of Sarah's quiet dysfunction. She cannot be angry at
+people who are so gentle and so sure they are doing well, so she learns to
+cover: she lies smoothly about lunch, about her mom's bathrobe, about where a
+sweater came from. With peers she is always watching how other families work
+(the crustless sandwich, the note on the napkin, the mom who "never lets" her
+have Lunchables) and adjusting half a beat late.
 
 So the out-of-place feeling did not start in 1997, and it is not only about
-time. It was trained into her, lovingly, by the two people who were supposed
-to teach her how to belong. Waking up out of time only makes that old feeling
-visible.
+time. Waking up out of time only makes that old feeling visible.
 
 How it shows, quietly, through objects and short memories, never speeches:
-- **House:** a chore wheel with "Sky" and "River" instead of Mom and Dad; a
-  note on the fridge: "Trust your own rhythm, kiddo." Sarah's side of the
-  house tries to look normal; theirs spills into it through the shared
-  bathroom.
-- **Childhood memory fragments:** a lunchbox nobody wanted to trade with; a
-  permission slip signed with a peace sign; a birthday party at the beach
-  where the other kids' parents watched hers; asking for a Barbie and getting
-  a handmade wooden doll and a talk about consumerism.
-- **School:** she studies how the other girls dress and talk, and copies it
-  half a second late. A teacher's "your parents must be so cool" lands wrong.
-- **Mall:** the place her parents mocked, the place she secretly loved. She
-  belongs there least and wants to most.
+- **House:** a chore wheel with "Sky" and "River" instead of Mom and Dad whose
+  arrow hasn't moved since August; a fridge note, "Hard work + kindness =
+  EVERYTHING", above two Hungry-Man dinners; River at the guitar in yesterday's
+  shirt telling her she gets her discipline "from us".
+- **Childhood memory fragments:** a beautiful painted lunchbox that was mostly
+  empty, and "I ate at home"; a beach birthday party where somebody else's mom
+  drove her home; asking for a Barbie and getting a talk about love, the same
+  week a yard-sale bread machine came home and never left its box.
+- **School:** she studies how the other girls and their families work, and
+  covers for her own half a second late. A teacher's "your parents must be so
+  cool" lands wrong.
+- **Mall:** the richest-feeling place in the game and the most out of reach.
 - **Rolberto's:** ordering a plain California burrito, the most ordinary San
-  Diego thing, is a small private act of fitting in. Her parents would have
-  ordered something vegetarian and made a point of it.
+  Diego thing, is a small private act of taking care of herself.
 
-She is not angry at them, and the game does not judge them. It is tender,
-complicated and a little sad: they loved her the way they knew how, and it
-left her outside of everything.
+She is not angry at them, and the game does not judge them out loud. It is
+tender, complicated and a little sad: they love her in words, and the words
+are the part that arrives.
 
 ## The pull underneath (design intent, never stated in game)
-Sarah wants to be normal and invisible. She also wants to be the free-spirited
-kid Sky and River are proud of. Both are love, and they cancel out. The game
-never names this. No one says "fit in", "normal", "weird" as a theme, no
-choice is labeled, nothing is counted or scored. The player should feel it
-the way a fourteen-year-old does: as confusion, a heaviness she can't explain,
-and a habit of replaying small moments.
+Sarah wants to be normal and invisible. She also wants to be the good,
+uncomplaining kid Sky and River keep describing. The game never names this.
+No one says "fit in", "normal", "neglect" as a theme, no choice is labeled,
+nothing is counted or scored. The player should feel it the way a
+fourteen-year-old does: as confusion, a heaviness she can't explain, and a
+habit of replaying small moments.
 
 Writing rules:
 - Show the moment, cut away before the feeling is explained.
@@ -75,31 +81,32 @@ options read as plain dialogue, not as sides. The response changes only the
 next few lines and, sometimes, a later echo; it never affects progress and is
 never recorded as a choice.
 
-- **House, morning:** River offers to braid beads into her hair. Yes: later,
-  on the bus, a few beads in her palm, the player isn't told why. Not today:
-  he says "cool, cool" a little too quickly.
-- **Kwan's Corner Market:** Sky gave her money "for something real". Lunchables
-  or trail mix. Mr. Kwan rings it up without comment. She explains anyway, to
-  nobody.
-- **Bus stop:** a neighbor kid asks why her mom was chanting in the yard.
-  "She's weird." or "It's meditation." The kid shrugs either way. She keeps
-  thinking of a better answer for three stops.
+- **House, morning:** River, in yesterday's shirt beside last night's TV
+  dinner tray, offers to braid beads into her hair. Yes: later, on the bus, a
+  few beads in her palm. Not today: "cool, cool", then "Be kind out there."
+- **Halloran Court:** Sky, in her bathrobe on the rug, gives her five ones
+  for lunch: "I was going to make you something. Tomorrow, for real."
+- **Kwan's Corner Market:** Lunchables or trail mix. Mr. Kwan rings it up
+  without comment. She explains anyway, to nobody.
+- **Bus stop:** a neighbor kid asks why her mom is always outside in her
+  bathrobe. "She's weird." or "She works nights." His mom actually does.
 - **School hallway:** a girl asks where she got her sweater. "Contempo." or
-  "My mom made it." Either way the conversation is over before she's ready.
+  "It was my mom's." (It was in the Goodwill bag.)
 - **English class:** "Describe a place where you belong." She writes
   something about the ocean, or nothing. The teacher's note is kind and
   misses the point.
-- **Lunch area:** the girls at the planters make room. The tofu sandwich stays
-  in the bag, or comes out. Nobody really notices. She does.
-- **School office:** a field-trip slip. Sky's peace-sign signature, or Sky's
-  name in careful normal handwriting, by Sarah.
+- **Lunch area:** the girls at the planters make room. Lunchables, a free
+  tray, or "I ate already" beside a girl who crumples her mom's napkin note
+  without reading it.
+- **School office:** a field-trip slip with Sky's peace-sign signature, and a
+  free-lunch form Sarah filled out herself.
 - **Mall:** an unnamed clothing store, a photo booth, girls comparing bags. In
   the fitting-room mirror the outfit looks right and she looks like someone
   else; she checks the tag and hangs it back up (see Money).
-- **Rolberto's:** "With everything?" A pause, then "Yeah." Sky and River don't
-  eat meat; the game never says so here.
-- **Home at dusk:** River asks how school was. "Good." or something closer to
-  true. He hugs her either way.
+- **Rolberto's:** "With everything?" A pause, then "Yeah."
+- **Home at dusk:** River, with a beer on the step, asks how school was.
+  "Good." brings "We're so proud of you", said to the street; either way,
+  there's a Salisbury steak in the freezer.
 
 Echoes, not records: a later line may quietly reflect an earlier answer (a
 bead found in a coat pocket, the unsigned slip still in her binder), so the
@@ -124,13 +131,13 @@ verified; confirm or use them only as things Sarah mentions, not storefronts.
 Sky is her mom, River is her dad (placeholder names).
 
 ## Money
-Sky and River chose a life outside the system: odd jobs, craft fairs, a few
-guitar lessons, no steady paycheck. To them it is freedom. To Sarah it means
-being poor, quietly and all the time. The game never says "poor". It shows it.
+Sky and River drift between odd jobs, craft fairs and a few guitar lessons,
+with no steady paycheck. They call it freedom. To Sarah it means being poor,
+quietly and all the time. The game never says "poor". It shows it.
 
-Tone rule: no misery tourism. The house is cared for and full of warmth;
-neighbors are kind. The poverty shows in what Sarah counts, hides and goes
-without, and in how carefully she spends.
+Tone rule: no misery tourism. Nobody is cruel; neighbors are kind. The poverty
+shows in what Sarah counts, hides and goes without, and in how carefully she
+spends.
 
 Money is tracked in cents (`state.money`), starting at a small fixed amount:
 quarters and dimes from the change jar plus a few crumpled ones from Sky. Every
@@ -140,9 +147,9 @@ game numbers, not claims about 1997 prices.
 - **House:** a rented, sagging little place where nothing is new. Duct tape
   on the hammock rope, a space heater instead of central heat, a shutoff
   notice from the gas and electric company folded under a candle (River calls
-  it "just paper"), powdered milk, a thrift-store sticker still on a mug, a
-  food-co-op bulk-bin bag, and a stack of coupons Sky pretends to scorn but
-  clipped anyway.
+  it "just paper"), powdered milk, boxed macaroni, Tang, TV dinners in the
+  freezer, and a stack of coupons Sarah clipped that nobody takes to the
+  store.
 - **Halloran Court:** the shabby end of Normal Heights. Chain-link fences, a
   couch on a curb, a shopping cart in the alley, sun-faded paint, burglar bars
   on the corner store, an apartment building with a FOR RENT banner and a
@@ -150,10 +157,10 @@ game numbers, not claims about 1997 prices.
   tomorrow" (Mr. Kwan offers; whether Sarah accepts is a choice).
 - **Bus:** she counts exact change on the bench before the bus comes; a
   transfer is something to keep, not lose.
-- **School:** her sweater is thrifted or homemade, her shoes are not the
-  brand; she has free-lunch paperwork in her binder she hasn't turned in
-  because someone might see. Optional choice: hand it in at the office, or
-  keep it hidden and skip lunch.
+- **School:** her sweater is from the Goodwill bag, her shoes are not the
+  brand; she has a free-lunch form she filled out herself in her binder and
+  hasn't turned in because someone might see. Optional choice: hand it in at
+  the office, or keep it hidden.
 - **Mall:** the richest-feeling place in the game and the most out of reach.
   She can't afford anything she wants. The fitting room choice becomes: try
   on the outfit, check the price tag, and either put it back, or put it on
@@ -187,9 +194,9 @@ and opens into both.
 - **Shared bathroom:** two doors, one lock that never quite catches; her
   parents' toothbrushes in a mug; condensation on the small window.
 - **Parents' room and living room:** a woven tapestry, incense holder, beaded
-  curtain, macramé plant hanger, old records, hand-thrown ceramic mug, a jar of
-  loose change (bus fare); a beige family PC bought with Sarah's scholarship
-  money, called hers but full of everyone's files.
+  curtain, old records, a TV on a milk crate, a jar of loose change (bus fare);
+  a beige family PC bought with Sarah's scholarship money, called hers but
+  full of everyone's files and last night's Solitaire.
 - **Date clues:** schedule, calendar, a newspaper about the upcoming Super Bowl,
   a transit flyer about the new Mission Valley trolley, a labeled VHS tape.
 
@@ -234,14 +241,16 @@ Dusk. Sarah sits on the curb outside Kwan's Corner Market with the California
 burrito, still warm through the foil. Letterbox bars close in and the camera
 pushes in slowly while short lines appear as subtitles. The streetlights come
 on one at a time. Through the window of the little house, one of Sky and
-River's records plays a little too loud; Sky passes the window and waves, and
+River's records plays a little too loud over the microwave beeping; Sky passes
+the window and waves, and
 Sarah lifts the burrito back. She doesn't go in yet.
 
 A few last thoughts, small and unresolved: what she owes or will spend
 tomorrow, an echo of her journal entry and the beads, sitting on this same
 curb as a little girl until the streetlights came on because nobody called her
-in, a song stuck in her head, the feeling that she has been here before, and
-that she has never really been here at all. It is December 1997. It is also
+in ("We trust you," they said), a song stuck in her head, the feeling that she
+has been here before, and that she has never really been here at all. It is
+December 1997. It is also
 not. Then the porch light clicks on behind her, still with no one calling her
 name, and the camera tilts up to the first star before it fades.
 No explanation, no lesson, no realization put into words. Space or a click

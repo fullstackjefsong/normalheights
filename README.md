@@ -17,7 +17,9 @@ room, a shared family PC was bought with her scholarship money.
 
 ## Play
 
-Open `index.html` in a browser, or serve the folder with any static server.
+**Play online:** https://fullstackjefsong.github.io/normalheights/
+
+Or open `index.html` in a browser, or serve the folder with any static server.
 
 | Input | Action |
 | --- | --- |
