@@ -4,14 +4,16 @@
 
   // ---------- Halloran Court ----------
   const ENDING = G => [
-    'The foil is still warm.',
+    'The foil is still warm. She eats the rest of it slowly, on the curb, so it lasts.',
     G.flag('owesKwan') ? 'Tomorrow she owes Mr. Kwan.' : 'Tomorrow, the bus again. Exact change.',
     G.val('wrote') === 'ocean' ? 'A place where you belong. She wrote the ocean. Cold sand. Nobody looking.'
       : 'A place where you belong. The page is still blank in her binder. "See me if you want to talk!"',
     G.flag('beads') ? 'One of River\'s beads is still caught in her hair. She leaves it.'
       : 'Her hair still smells like this morning\'s incense.',
+    ...({ took: ['The little red bag is in her pocket. She doesn\'t believe in it. She keeps her hand on it anyway.'],
+      refused: ['"We\'re atheists," she\'d said. She can still hear whose voice it was.'] })[G.val('charm')] || [],
     'Through the window, one of their records, a little too loud, and the microwave beeping. She knows every word.',
-    'River passes the window and lifts a hand. Sarah lifts the burrito. River laughs.',
+    'River passes the window with a red-and-white bucket and lifts a hand. Sarah lifts the burrito. River laughs.',
     'Across town, Sky is saying "Thank you for calling" for the two-hundredth time tonight, in her strong voice.',
     'When she was little, she sat on this curb until the streetlights came on.',
     'Nobody ever called her in. "We trust you," they said. She waited anyway.',
@@ -243,10 +245,9 @@
       { text: 'The sky does that thing it does here in December, pink for about four minutes.', when: eve },
     ],
     hotspots: [
-      { id: 'books', name: 'Adams Avenue Book Store', x: 20, y: 200, w: 180, h: 200,
-        use: G => G.say(['Paperbacks stacked to the ceiling in the window, the spines all faded to the same blue.',
-          'When she was little she sat on the floor in the back and read books she was too young for. Nobody stopped her.',
-          'Nobody ever really stopped her.']) },
+      { id: 'voodoo', name: 'Maison Marie', x: 20, y: 200, w: 180, h: 200, sfx: 'door',
+        navigation: { label: 'Maison Marie' },
+        use: G => G.goto('voodoo', 840) },
       { id: 'records', name: 'Folk Arts Rare Records', x: 220, y: 200, w: 160, h: 200,
         use: G => G.say(['Folk Arts Rare Records. Old 78s in the window and a hand-lettered sign.',
           'River knows the man inside by name. He still owes him for a Coltrane he took home "to listen to first."']) },
@@ -271,10 +272,23 @@
             g => AU.play('bus'),
             g => { g.spend('fare1', 100); g.state.ride = 'school'; g.goto('bus', 480); }]);
         } },
-      { id: 'rolbertos', name: 'Rolberto\'s', x: 740, y: 220, w: 190, h: 190, sfx: G => (eve(G) ? 'door' : 'examine'),
+      { id: 'rolbertos', name: 'Rolberto\'s', x: 740, y: 220, w: 190, h: 190, sfx: null,
         navigation: { label: 'Rolberto\'s', enabled: eve },
-        use: G => (eve(G) ? G.goto('rolbertos', 120)
-          : G.say(['Rolberto\'s. Even this early the smell reaches the bus stop: grill, onions, something frying.', 'Later. She\'ll come back later.'])) },
+        use: G => {
+          if (!eve(G)) return G.say(['Rolberto\'s. Even this early the smell reaches the bus stop: grill, onions, something frying.',
+            'She has walked past this door her whole life. She has never been inside.']);
+          if (G.flag('wentIn')) return G.goto('rolbertos', 120);
+          const goIn = g => { g.set('wentIn'); AU.play('door'); g.goto('rolbertos', 120); };
+          G.say(['Her hand is on the door. It\'s warm from the inside.',
+            'Sky loves Mexican food. She says so every time they drive past. "Real Mexican, not that Americanized garbage. Someday, when we\'re not so broke."',
+            'River says it too, with the KFC bag on his lap. "Someday, man."',
+            { choice: [
+              { text: 'Go in.', then: goIn },
+              { text: 'Keep walking.', then: g => g.say(['She walks to the corner. The light changes twice.',
+                'She walks back. The door is still there. So is the smell.',
+                { choice: [{ text: 'Go in.', then: goIn }] }]) },
+            ] }]);
+        } },
     ],
     draw(c, G) {
       const e = eve(G);
@@ -287,8 +301,14 @@
         A.rect(c, e ? '#f0d090' : '#7a8a90', x + 12, 214, w - 24, 120);
         A.rect(c, 'rgba(0,0,0,0.25)', x, 194, w, 8);
       };
-      shop(10, 196, '#d8c8a8', '#3a4a6a', 0, 'ADAMS AVENUE BOOK STORE', '#f0e4c8');
-      for (let i = 0; i < 14; i++) A.rect(c, ['#4a6a9a', '#5a7aa8', '#3a5a8a'][i % 3], 26 + i * 12, 250 + (i % 3) * 6, 9, 84 - (i % 3) * 6);
+      shop(10, 196, '#5a3a5a', '#1a1018', 0, 'MAISON MARIE · VOODOO', '#e8c060');
+      for (let i = 0; i < 7; i++) {
+        const x = 32 + i * 23, col = ['#c83a3a', '#e8d8a0', '#3a7aba', '#e8a040', '#7a3a9a', '#3a9a5a', '#f0f0e8'][i];
+        A.rect(c, col, x, 290, 14, 40); A.rect(c, 'rgba(255,255,255,0.35)', x + 2, 296, 3, 30);
+        A.ell(c, '#ffd070', x + 7, 285, 3, 6);
+      }
+      A.circ(c, '#ece4d0', 108, 244, 14); A.rect(c, '#ece4d0', 100, 254, 16, 10);
+      A.circ(c, '#1a1018', 103, 242, 3.5); A.circ(c, '#1a1018', 113, 242, 3.5);
       shop(212, 172, '#c8b090', '#6a3a2a', 0, 'FOLK ARTS RARE RECORDS', '#f0e0c0');
       for (let i = 0; i < 4; i++) { A.circ(c, '#1a1a1a', 250 + i * 34, 274, 15); A.circ(c, '#c8503a', 250 + i * 34, 274, 4); }
       // payphone + boxes
@@ -313,6 +333,114 @@
       A.glow(c, 682, 150, 130, 'rgba(255,200,120,0.4)');
       [[108, 270], [298, 270], [789, 275], [884, 275]].forEach(([x, y]) => A.glow(c, x, y, 110, 'rgba(255,190,100,0.28)'));
       A.glow(c, 845, 176, 120, 'rgba(255,80,50,0.25)');
+    },
+  };
+
+  // ---------- Maison Marie (fictional voodoo shop) ----------
+  G.scenes.voodoo = {
+    id: 'voodoo', name: 'Maison Marie', floorY: 470, minX: 80, maxX: 900, startX: 840,
+    mood: G => (eve(G) ? 'dusk' : 'street'),
+    exits: { right: { to: 'adams', x: 110 } },
+    thoughts: [
+      'Wax and cigar smoke and something sweet, like a church she was never taken to.',
+      'Nobody here is laughing at any of it. That\'s the strange part.',
+    ],
+    hotspots: [
+      { id: 'candles', name: 'Candles', x: 90, y: 110, w: 200, h: 220,
+        use: G => G.say(['Tall glass candles, floor to ceiling, saints painted on the glass. Labels in English and Spanish and French.',
+          'ROAD OPENER. UNCROSSING. COME TO ME. PEACEFUL HOME.',
+          'She reads PEACEFUL HOME twice.',
+          'At home nobody believes in anything, and they say so a lot. "Opiate of the masses, man," River says, passing the other kind.',
+          'Sky says organized religion is the patriarchy\'s oldest scam. She said it at a funeral once, in the parking lot, loud enough.',
+          'Everybody here believes in something enough to light a candle for it. Sarah stands closer to the candles than she needs to.']) },
+      { id: 'altar', name: 'Altar', x: 320, y: 230, w: 180, h: 180,
+        use: G => G.say(['A table covered in photographs. Old people, mostly. Somebody\'s grandmother in a church hat.',
+          'In front of her: a glass of water, a little plate of rice and beans, a peppermint, a lit cigarette for somebody else.',
+          'They still feed her. They still set her a place.',
+          'Sarah has never seen a picture of her grandparents. Sky says they "chose not to be in our lives." River says family is a construct.',
+          'She looks at the grandmother in the church hat for a long time. The grandmother looks back.',
+          g => g.addClue('altar', 'Maison Marie. An altar where they still feed their dead.')]) },
+      { id: 'veve', name: 'Chalk on the floor', x: 520, y: 420, w: 140, h: 50, sfx: 'examine',
+        use: G => G.say(['A symbol in white chalk on the floorboards. Crosses and curls, like a gate drawn by a careful child.',
+          'A card taped by the door explains it: PAPA LEGBA, WHO STANDS AT THE CROSSROADS. HE OPENS THE DOOR BETWEEN WORLDS.',
+          'YOU MUST ASK HIM FIRST.',
+          'She steps around it. She doesn\'t know why that feels important. It does.',
+          g => g.addClue('veve', 'Papa Legba opens the door between worlds. You have to ask first.')]) },
+      { id: 'dolls', name: 'Dolls', x: 690, y: 90, w: 120, h: 150,
+        use: G => G.say(['Little cloth dolls hang from a string, button eyes, pins stuck in a tomato pincushion beside them.',
+          'A handwritten sign: NOT FOR WHAT YOU THINK. FOR HEALING. PIN WHERE IT HURTS.',
+          'She tries to think where she\'d put the pin. She can\'t find the place. It\'s not one place.']) },
+      { id: 'bottles', name: 'Bottles', x: 560, y: 250, w: 110, h: 100,
+        use: G => G.say(['Florida Water. Van Van oil. Holy water in a bottle shaped like the Virgin Mary, with a blue screw-cap crown.',
+          'She unscrews the Florida Water. It smells like a grandmother. Not hers. Somebody\'s.']) },
+      { id: 'marie', name: 'The woman at the counter', x: 700, y: 260, w: 110, h: 210, sfx: 'talk',
+        use: G => {
+          if (G.val('charm')) return G.say(['The woman is tying herbs into little bundles with red thread. "Come back anytime, baby."']);
+          G.say(['The woman behind the counter is tying herbs into little bundles with red thread. She looks up over her glasses.',
+            '"You look like you\'re a long way from home, baby."',
+            'Sarah opens her mouth to say Halloran Court. It\'s two blocks. It doesn\'t come out.',
+            'The woman holds out a tiny red flannel bag, tied shut. "For a girl who\'s far from home. No charge."',
+            { choice: [
+              { text: 'Take it.', then: g => { g.set('charm', 'took'); AU.play('cloth'); g.say(['It weighs almost nothing. Something inside it crackles like dry leaves.',
+                '"Keep it on you," the woman says. "It knows what it\'s for, even if you don\'t."',
+                g2 => g2.addClue('charm', 'A red flannel bag from Maison Marie. "It knows what it\'s for."')]); } },
+              { text: '"We\'re atheists."', then: g => { g.set('charm', 'refused'); g.say(['She hears herself say it. It comes out in River\'s voice, with Sky\'s little laugh at the end.',
+                'The woman just nods and puts the bag back by the register. "That\'s all right. It doesn\'t mind."',
+                'Sarah feels like she just gave a wrong answer on a test nobody else had to take.']); } },
+            ] }]);
+        } },
+    ],
+    draw(c, G) {
+      A.room(c, '#4a2a44', '#5a3e30');
+      A.rect(c, '#2a1626', 0, 0, 960, 26);
+      // candle wall
+      A.rect(c, '#3a2418', 84, 104, 212, 230);
+      for (let r = 0; r < 4; r++) {
+        A.rect(c, '#2a1810', 84, 160 + r * 56, 212, 6);
+        for (let k = 0; k < 8; k++) {
+          const col = ['#c83a3a', '#e8d8a0', '#3a7aba', '#e8a040', '#7a3a9a', '#3a9a5a', '#f0f0e8', '#e86aa0'][(k + r * 3) % 8];
+          A.rect(c, col, 92 + k * 25, 120 + r * 56, 16, 40);
+          A.rect(c, 'rgba(255,255,255,0.3)', 95 + k * 25, 126 + r * 56, 3, 30);
+          A.ell(c, '#ffd070', 100 + k * 25, 116 + r * 56, 2.5, 5);
+        }
+      }
+      // altar
+      A.rect(c, '#e8e0d0', 316, 330, 188, 14); A.rect(c, '#7a2a2a', 320, 344, 180, 66);
+      for (let i = 0; i < 5; i++) {
+        A.rect(c, '#2a2018', 330 + i * 34, 262 + (i % 2) * 14, 26, 34);
+        A.rect(c, ['#c8b898', '#a89878', '#d8c8a8'][i % 3], 333 + i * 34, 265 + (i % 2) * 14, 20, 28);
+      }
+      A.rect(c, 'rgba(200,230,255,0.6)', 344, 312, 12, 18); A.ell(c, '#e8e0d0', 400, 326, 18, 4); A.ell(c, '#a8703a', 400, 323, 10, 3);
+      A.rect(c, '#f0f0e8', 450, 314, 14, 16); A.ell(c, '#ffd070', 457, 310, 3, 6);
+      // veve
+      A.line(c, 'rgba(240,236,220,0.75)', 2, [530, 446, 650, 446]);
+      A.line(c, 'rgba(240,236,220,0.75)', 2, [590, 428, 590, 466]);
+      [[550, 446], [630, 446], [590, 432], [590, 460]].forEach(([x, y]) => { A.circ(c, 'rgba(240,236,220,0.7)', x, y, 5); A.circ(c, '#5a3e30', x, y, 3); });
+      A.line(c, 'rgba(240,236,220,0.6)', 2, [560, 436, 574, 446, 560, 456]);
+      A.line(c, 'rgba(240,236,220,0.6)', 2, [620, 436, 606, 446, 620, 456]);
+      // dolls
+      A.line(c, '#c8b898', 2, [690, 100, 812, 100]);
+      for (let i = 0; i < 4; i++) {
+        const x = 704 + i * 30, col = ['#c89a6a', '#e8d8b8', '#8a5a3a', '#d8b888'][i];
+        A.circ(c, col, x, 120, 8); A.rect(c, col, x - 6, 128, 12, 22); A.rect(c, col, x - 12, 132, 24, 5);
+        A.circ(c, '#1a1018', x - 3, 119, 1.5); A.circ(c, '#1a1018', x + 3, 119, 1.5);
+      }
+      // bottles
+      A.rect(c, '#3a2418', 556, 330, 118, 8);
+      for (let i = 0; i < 5; i++) {
+        const col = ['rgba(120,200,220,0.8)', 'rgba(230,200,90,0.8)', 'rgba(200,230,255,0.75)', 'rgba(160,220,140,0.8)', 'rgba(230,160,200,0.8)'][i];
+        A.rect(c, col, 564 + i * 22, 290, 14, 40); A.rect(c, '#2a2a3a', 567 + i * 22, 282, 8, 8);
+      }
+      // counter + Marie
+      A.person(c, 760, 404, { skin: '#6a4430', hair: '#e8e4dc', top: '#3a6a5a', scale: 0.82, long: false, facing: -1 });
+      A.rect(c, '#6a3a2a', 680, 340, 200, 70); A.rect(c, '#8a5a3a', 676, 332, 208, 10);
+      A.rect(c, '#c83a3a', 846, 322, 10, 10);
+      // door
+      A.rect(c, '#2a1a14', 900, 150, 60, 256); A.rect(c, 'rgba(255,220,160,0.35)', 908, 164, 44, 110);
+    },
+    light(c, G) {
+      A.glow(c, 190, 220, 200, 'rgba(255,180,90,0.22)');
+      A.glow(c, 457, 310, 60, 'rgba(255,200,120,0.35)');
     },
   };
 
@@ -344,20 +472,20 @@
       if ((this.wait += dt) > 6) { G.set('ready'); AU.play('sizzle'); G.say(['"Forty-one!"', 'That\'s her. That\'s her number.']); }
     },
     thoughts: [
-      { text: 'Grill smoke and warm tortillas. The smell of every Friday she ever had two dollars.', when: G => !G.paid('burrito') },
+      { text: 'Grill smoke and warm tortillas. She has smelled this from the bus stop her whole life. It\'s different from inside.', when: G => !G.paid('burrito') },
       { text: 'Waiting for a number. She\'s good at waiting for a number.', when: G => G.paid('burrito') && !G.flag('ready') },
     ],
     hotspots: [
       { id: 'board', name: 'Menu board', x: 300, y: 50, w: 340, h: 160, sfx: 'paper',
         use: G => G.say(['The menu board, hand-lettered, a few prices taped over with newer prices.',
           'CALIFORNIA BURRITO: carne asada, french fries, cheese, sour cream, guacamole.',
-          'She reads the whole board twice anyway, even though she knows.',
+          'She reads the whole board twice. Adobada. Horchata. Words she has only ever heard through the door.',
           g => g.addClue('board', 'California burrito: carne asada, fries, cheese, sour cream, guac.')]) },
       { id: 'counter', name: 'Counter', x: 400, y: 250, w: 200, h: 160, sfx: 'talk',
         use: G => {
           if (G.flag('burrito')) return G.say(['"Good night, mija."']);
           if (G.paid('burrito')) return G.say([G.flag('ready') ? '"Forty-one, it\'s on the window, mija."' : '"Few more minutes, mija."']);
-          G.say(['"Hi. What can I get you?"', { choice: [
+          G.say(['"Hi. What can I get you?"', 'She has never ordered here. Her mouth seems to know the words anyway.', { choice: [
             { text: 'California burrito.', then: cali },
             ...WRONG.map(w => ({ text: w, then: g => g.say([`"Um. ${w}"`,
               'The words come out wrong. That\'s not it. That\'s not what she came here for.',
@@ -369,9 +497,11 @@
           G.set('burrito');
           G.say([G.flag('toGo') ? 'A paper bag, already spotted with grease. Inside, the foil, warm and heavy.'
             : 'A red plastic basket, the burrito still in its foil. She sits at the table by the window.',
+          'One bite, right there, standing up. Then another one. The fries are inside it. Nobody told her the fries are inside it.',
+          'It is so good she almost laughs. Then she feels like she took something. She doesn\'t know from who.',
           G.flag('toGo') ? 'She holds it with both hands, like something that could get away.'
             : 'Then she wraps it back up and takes it with her. She wants to be outside.',
-          g => g.addClue('burrito', 'California burrito, number 41. Warm through the foil.'),
+          g => g.addClue('burrito', 'California burrito, number 41. My first one. Warm through the foil.'),
           g => g.think('Home. Sort of. The curb by Kwan\'s.', 4)]);
         } },
       { id: 'radio', name: 'Radio', x: 700, y: 150, w: 70, h: 60,
@@ -380,7 +510,7 @@
       { id: 'family', name: 'Family', x: 120, y: 300, w: 160, h: 170, sfx: null,
         use: G => G.say(['A dad cuts a burrito in half for his little girl. She points at the bigger half.', 'He gives it to her without a word.']) },
       { id: 'salsa', name: 'Salsa bar', x: 800, y: 300, w: 100, h: 100,
-        use: G => G.say(['Red salsa, green salsa, pickled carrots and jalapeños in a tub.', 'She takes a little cup of green. She always took the green.']) },
+        use: G => G.say(['Red salsa, green salsa, pickled carrots and jalapeños in a tub.', 'She takes a little cup of green. Her hand goes straight to it, like it has done this a hundred times.']) },
     ],
     draw(c, G) {
       A.room(c, '#e8d4a8', '#8a5a3a');

@@ -256,7 +256,8 @@
         } },
       { id: 'tapestry', name: 'Tapestry', x: 350, y: 80, w: 160, h: 160,
         use: G => G.say(['A tapestry with a sun that has a face. Incense ash on the sill below it, a little ridge of gray.',
-          'When she was small she thought the sun was watching her. She still kind of does.']) },
+          'When she was small she thought the sun was watching her. She still kind of does.',
+          'River says there\'s nobody up there, kiddo, and that\'s beautiful. He says it a lot. He says it like he\'s been wronged.']) },
       { id: 'records', name: 'Records', x: 520, y: 330, w: 80, h: 80,
         use: G => G.say(['Joni. The Dead. Ravi Shankar. A Bob Marley with a coffee ring on it.',
           'Her tapes live in a shoebox in her room. Separate.']) },
@@ -284,7 +285,9 @@
           g => g.dateClue('flyer', 'Flyer: the trolley goes to Mission Valley now. Opened Nov 23rd. New.')]) },
       { id: 'counter', name: 'Counter', x: 752, y: 290, w: 70, h: 80,
         use: G => G.say(['Powdered milk, mixed last night so at least it\'s cold. A box of macaroni and cheese, a jar of Tang, a bag of Doritos rolled shut with a clothespin.',
-          'A stack of coupons, clipped very neatly. She clipped them. Nobody takes them to the store.']) },
+          'A stack of coupons, clipped very neatly. She clipped them. Nobody takes them to the store.',
+          'On top of the trash, a KFC bucket, the second one this week. The receipt is still stapled to the bag.',
+          'Next to the change jar, River\'s film canister. The jar is always the one that runs out first.']) },
       { id: 'jar', name: 'Change jar', x: 822, y: 292, w: 40, h: 50, sfx: null,
         use: G => {
           if (G.paid('jar')) return G.say(['Only pennies left. Pennies are for the jar.']);

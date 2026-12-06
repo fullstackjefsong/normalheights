@@ -124,7 +124,11 @@ function playToBurrito(run, opts = {}) {
 test('a full day, worst-case spending, leaves exactly the price of the burrito', () => {
   const run = playToBurrito(start());
   const { G } = run;
-  use(run, 'rolbertos'); assert.equal(G.state.scene, 'rolbertos');
+  use(run, 'voodoo'); assert.equal(G.state.scene, 'voodoo');
+  use(run, 'marie', [/atheists/]); assert.equal(G.val('charm'), 'refused');
+  assert.equal(G.money(), 285, 'the charm is free');
+  assert.ok(walk(run, 'right')); assert.equal(G.state.scene, 'adams');
+  use(run, 'rolbertos', [/Keep walking/, /Go in/]); assert.equal(G.state.scene, 'rolbertos');
   use(run, 'counter', [/Bean and cheese/, /Actually, a California/, /To go/]);
   assert.equal(G.money(), 0);
   G.step(7); settle(run);
@@ -138,6 +142,7 @@ test('a full day, worst-case spending, leaves exactly the price of the burrito',
   const cin = G.cinematic;
   assert.equal(cin.stage, 'ending');
   assert.ok(cin.lines.includes('Nobody ever called her in. \"We trust you,\" they said. She waited anyway.'));
+  assert.ok(cin.lines.some(l => l.startsWith('"We\'re atheists," she\'d said')));
   assert.ok(cin.lines.at(-1) === 'It is also not.');
   assert.ok(G.scenes.court.camera(G).z >= 1, 'the ending is framed by a camera');
   run.press('Space');

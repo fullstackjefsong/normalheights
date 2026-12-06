@@ -47,7 +47,7 @@ js/art.js         (A)   drawing primitives, grain/vignette, dusk light, characte
 js/audio.js       (AU)  synthesized lo-fi music with moods, plus sound effects
 js/engine.js      (G)   loop, input, dialogue, choices, thoughts, money, notebook, save/load
 js/scenes/house.js        room, bathroom, front room; the date reveal
-js/scenes/neighborhood.js Halloran Court, Adams Avenue, Rolberto's, the ending
+js/scenes/neighborhood.js Halloran Court, Adams Avenue, Maison Marie, Rolberto's, the ending
 js/scenes/transit.js      bus/trolley rides, Mission Valley
 js/scenes/school.js       hallway, Room 114, lunch area
 tests/                    node:test playthrough and title tests

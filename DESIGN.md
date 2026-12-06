@@ -34,6 +34,15 @@ loan "an investment in ME" (then, smaller, "in US"). Every poor choice is
 narrated as strength. None of it is ever contradicted in the game; the
 player sees the bills and the empty fridge next to the words.
 
+They also perform tastes they don't have. Both talk about loving "ethnic"
+food, real Mexican, "not that Americanized garbage", and both say they are
+too broke to try it; the money goes to River's pot and buckets of KFC. Sarah
+has walked past Rolberto's every day of her life without going in. And both
+pontificate that they are atheists: "Opiate of the masses, man," River says,
+passing a joint, under a tapestry of a sun with a face; Sky calls religion
+"the patriarchy's oldest scam". Their unbelief is loud, a kind of grievance,
+and it leaves Sarah with a hunger she can't name.
+
 They talk like wonderful parents. "Hard work and kindness are everything."
 "We're so proud of you." "We trust you." They say it warmly and often, and
 they mean it in the moment. In practice Sarah packs nothing because there is
@@ -64,8 +73,12 @@ How it shows, quietly, through objects and short memories, never speeches:
   covers for her own half a second late. A teacher's "your parents must be so
   cool" lands wrong.
 - **Mall:** the richest-feeling place in the game and the most out of reach.
-- **Rolberto's:** ordering a plain California burrito, the most ordinary San
-  Diego thing, is a small private act of taking care of herself.
+- **Maison Marie:** a voodoo shop full of things people believe in enough to
+  light, feed and pin. She is fascinated and stands closer than she needs to.
+- **Rolberto's:** her first time inside, after a lifetime of walking past.
+  Ordering a California burrito, the most ordinary San Diego thing, is a small
+  rebellious act. She loves it, and feels like she took something without
+  knowing from whom.
 
 She is not angry at them, and the game does not judge them out loud. It is
 tender, complicated and a little sad: they love her in words, and the words
@@ -119,7 +132,13 @@ never recorded as a choice.
 - **Mall:** an unnamed clothing store, a photo booth, girls comparing bags. In
   the fitting-room mirror the outfit looks right and she looks like someone
   else; she checks the tag and hangs it back up (see Money).
-- **Rolberto's:** "With everything?" A pause, then "Yeah."
+- **Maison Marie:** the woman at the counter says "You look like you're a long
+  way from home, baby" and offers a red flannel charm bag, free. "Take it." or
+  "We're atheists." The second comes out in River's voice; "That's all right.
+  It doesn't mind." Either answer echoes in the ending.
+- **Rolberto's door:** "Go in." or "Keep walking." (she walks to the corner
+  and back; the only way forward is in). Inside: "With everything?" A pause,
+  then "Yeah." Her mouth seems to know the order already.
 - **Home at dusk:** River, smoking a joint on the step a few hours after
   getting up, asks how school was.
   "Good." brings "We're so proud of you", said to the street; either way,
@@ -139,7 +158,8 @@ player senses the weight without a tally.
 - Mission Bay High School: 2475 Grand Avenue, Pacific Beach, about 6–7 miles
   from the mall. School and mall are separate areas, never walking distance.
 - Rolberto's Taco Shop, 3462 Adams Ave, says it has served the area since 1993.
-- Adams Avenue Book Store, 3502 Adams Ave (closed 2018 after 53 years).
+- Maison Marie, the voodoo shop, is fictional; it takes the storefront slot
+  of the real Adams Avenue Book Store (3502 Adams Ave).
 - Folk Arts Rare Records at 3611 Adams Ave from 1977 to 2004.
 
 Exact 1997 prices, bus route numbers and shop interiors are not verified; do
@@ -188,7 +208,7 @@ game numbers, not claims about 1997 prices.
   one thing: a soft pretzel or a single arcade token, and has to choose.
   Movies at AMC are watched from outside: the posters, the smell of popcorn.
 - **Rolberto's:** after the mall, she counts what is left. The California
-  burrito is the one thing she lets herself have. If the mall pretzel or the
+  burrito, her first, is the one thing she lets herself have. If the mall pretzel or the
   corner-store snack used too much, she still has exactly enough, because the
   game sets the budget so the burrito is always affordable; the tension is in
   the counting, not in failing.
@@ -198,6 +218,8 @@ Three areas joined by transit. Walking happens only inside an area.
 
 ```
 Sarah's house <-> Halloran Court <-> Adams Avenue <-> Rolberto's
+                                         |  \
+                                         |   Maison Marie (open all day)
                                          | bus
                                   Mission Bay High
                                          | bus + trolley
@@ -225,8 +247,12 @@ and opens into both.
   FOR RENT banner, sun-faded stucco bungalows, chain-link fences, old cars,
   **Kwan's Corner Market** (fictional, burglar bars on the windows), and a bus
   stop near Adams. See Money for detail.
-- **Adams Avenue:** Rolberto's, Adams Avenue Book Store, Folk Arts Rare
-  Records, antique shops, payphone, newspaper boxes.
+- **Adams Avenue:** Rolberto's, Maison Marie (fictional voodoo shop), Folk
+  Arts Rare Records, antique shops, payphone, newspaper boxes.
+- **Maison Marie (interior):** a wall of seven-day candles (ROAD OPENER,
+  PEACEFUL HOME), an ancestor altar where they still feed the dead, a chalk
+  vèvè for Papa Legba ("You must ask him first"), healing dolls ("pin where it
+  hurts"), Florida Water, and the woman at the counter.
 
 ### 3. Mission Bay High (fictional interiors)
 - **Hallway and lockers:** she forgets her combination, then remembers it too
@@ -248,12 +274,13 @@ Return by trolley and bus for the final errand.
 2. **First period, again.** Bus to school; hallway, class and lunch.
 3. **Somewhere in Mission Valley.** Bus and trolley to the mall; wander until
    everything is familiar except her place in it.
-4. **California burrito.** At Rolberto's: read the board, order a California
+4. **California burrito.** At Rolberto's: hesitate at the door and go in for
+   the first time, read the board, order a California
    burrito, answer "For here or to go?", correct a wrong choice before paying,
    pay exactly once (also after reload), wait for the number, take the warm
    foil-wrapped burrito.
 
-Optional: corner-store purchase, browsing records and book spines, childhood
+Optional: corner-store purchase, browsing records, Maison Marie, childhood
 memory fragments, hip-hop references and inner thoughts.
 
 ## Ending
@@ -262,11 +289,13 @@ burrito, still warm through the foil. Letterbox bars close in and the camera
 pushes in slowly while short lines appear as subtitles. The streetlights come
 on one at a time. Through the window of the little house, one of Sky and
 River's records plays a little too loud over the microwave beeping; River
-passes the window and waves, and Sarah lifts the burrito back. Across town,
-Sky is on her call-center shift. She doesn't go in yet.
+passes the window with a KFC bucket and waves, and Sarah lifts the burrito
+back. Across town, Sky is on her call-center shift. She doesn't go in yet.
 
-A few last thoughts, small and unresolved: what she owes or will spend
-tomorrow, an echo of her journal entry and the beads, sitting on this same
+A few last thoughts, small and unresolved: the burrito eaten slowly so it
+lasts, what she owes or will spend tomorrow, an echo of her journal entry, the
+beads and the Maison Marie charm (kept in her pocket, or refused in River's
+voice), sitting on this same
 curb as a little girl until the streetlights came on because nobody called her
 in ("We trust you," they said), a song stuck in her head, the feeling that she
 has been here before, and that she has never really been here at all. It is
