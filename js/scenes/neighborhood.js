@@ -3,7 +3,7 @@
   const eve = G => G.flag('evening');
 
   // ---------- Halloran Court ----------
-  const ENDING = G => [
+  const YOUNG_ENDING = G => [
     'The foil is still warm. She eats the rest of it slowly, on the curb, so it lasts.',
     G.flag('owesKwan') ? 'Tomorrow she owes Mr. Kwan.' : 'Tomorrow, the bus again. Exact change.',
     G.val('wrote') === 'ocean' ? 'A place where you belong. She wrote the ocean. Cold sand. Nobody looking.'
@@ -12,26 +12,49 @@
       : 'Her hair still smells like this morning\'s incense.',
     ...({ took: ['The little red bag is in her pocket. She doesn\'t believe in it. She keeps her hand on it anyway.'],
       refused: ['"We\'re atheists," she\'d said. She can still hear whose voice it was.'] })[G.val('charm')] || [],
+    ...(G.flag('answering') ? ['Jewel left a message. The tape counter still said three.'] : []),
     'Through the window, one of their records, a little too loud, and the microwave beeping. She knows every word.',
     'River passes the window with a red-and-white bucket and lifts a hand. Sarah lifts the burrito. River laughs.',
     'Across town, Sky is saying "Thank you for calling" for the two-hundredth time tonight, in her strong voice.',
     'When she was little, she sat on this curb until the streetlights came on.',
     'Nobody ever called her in. "We trust you," they said. She waited anyway.',
+    ...(G.flag('collector') ? ['At eight, she told the bill collector they were not home. They were.'] : []),
     '"93 \'til infinity" in her head. Or maybe it\'s the record. Both, kind of.',
     'She has been here before.',
     'She has never really been here at all.',
     'It is December 1997.',
     'It is also not.',
   ];
-  const LEAD = 4, BEAT = 4.8;
+  const ADULT_ENDING = [
+    'Jewel always answered.',
+    'The house had been paid for before Sarah was born. The letter was still in the drawer.',
+    'River called it nagging when she asked if he was up.',
+    'She is older now than her mother was that morning.',
+    'The girl on the curb was not asking for much.',
+    'She can sit beside her now.',
+    'Come inside.',
+  ];
+  const LEAD = 4, BEAT = 4.8, BLACKOUT = 2.4;
   const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
   const ending = G => (G.cinematic && G.cinematic.stage === 'ending' ? G.cinematic : null);
+  const riverJewel = G => {
+    if (G.flag('jewelTalk')) return;
+    G.set('jewelTalk');
+    G.say(['"She called?" River looks toward the house, not the phone.',
+      '"She worries about everything. Calls to ask if I\'m up. I mean, she bought the place, so..."',
+      'He rubs his face. "She wants us over Sunday. Ham. Maybe. We\'ll see."',
+      'He looks back at the television.',
+      g => g.think('He was forty-two. I am older now than he was then.', 6, 'adult')]);
+  };
   const startEnding = G => {
-    const lines = ENDING(G), at = i => LEAD + i * BEAT;
-    const porch = at(lines.length) + 0.5;
-    G.cinematic = { stage: 'ending', t: 0, lines, porch, done: porch + 7.5,
-      sky: at(lines.findIndex(l => l.startsWith('River passes'))),
-      lights: [1.5, at(lines.findIndex(l => l.startsWith('When she was little'))) + 2.6, at(lines.length - 4) + 1] };
+    const young = YOUNG_ENDING(G), blackout = LEAD + young.length * BEAT;
+    const adult = ADULT_ENDING.map((text, i) => ({ text, voice: 'adult', at: blackout + BLACKOUT + i * BEAT }));
+    const events = young.map((text, i) => ({ text, voice: 'young', at: LEAD + i * BEAT })).concat(adult);
+    const porch = adult[adult.length - 1].at + BEAT;
+    G.cinematic = { stage: 'ending', t: 0, lines: events.map(e => e.text), events, blackout,
+      porch, walk: porch + 1.6, done: porch + 8.5,
+      riverAt: events.find(e => e.text.startsWith('River passes')).at,
+      lights: [blackout - 2.5, blackout - 1.6, blackout - 0.8] };
     G.state.x = 700;
   };
   G.scenes.court = {
@@ -51,7 +74,9 @@
         'She digs in the robe pocket and presses something into Sarah\'s hand. Five ones, folded small.',
         '"For lunch. I was going to make you something, but I had a case study. That\'s the life of a working woman, baby."',
         g => g.earn('sky', 500),
+        '"I never wanted to be one of those mothers who tells you what to do. I\'m your friend first. I trust you to decide what feels right."',
         '"Be kind today, okay? And never let anybody tell you what you\'re worth." She closes her eyes again.',
+        g => g.think('She was younger than I am now.', 5, 'adult'),
       ]);
     },
     update(G, dt) {
@@ -60,32 +85,42 @@
       cin.t += dt;
       const crossed = at => before < at && cin.t >= at;
       if (cin.lights.some(crossed)) AU.play('switch');
-      if (crossed(cin.porch)) { AU.play('switch'); AU.setMood('end'); }
+      if (crossed(cin.blackout)) { AU.play('switch'); AU.setMood('end'); }
+      if (crossed(cin.porch)) AU.play('switch');
       if (cin.t >= cin.done && !cin.ended) { cin.ended = true; G.end(); }
     },
     skip(G) {
       const cin = ending(G); if (!cin || cin.ended) return;
-      const i = Math.floor((cin.t - LEAD) / BEAT) + 1;
-      cin.t = Math.max(cin.t, Math.min(cin.porch, LEAD + Math.max(0, i) * BEAT));
+      const next = cin.events.find(e => e.at > cin.t + 0.01);
+      cin.t = next ? Math.min(cin.porch, next.at) : cin.porch;
     },
     camera(G) {
       const cin = ending(G); if (!cin) return null;
-      return { x: 700, y: 400, z: 1 + 0.2 * smooth(cin.t / cin.porch), dy: 110 * smooth((cin.t - cin.porch - 1.5) / 5) };
+      const walk = smooth((cin.t - cin.walk) / (cin.done - cin.walk));
+      return {
+        x: 700 - 550 * walk, y: 400, z: 1 + 0.2 * smooth(cin.t / cin.porch),
+        dy: 80 * smooth((cin.t - cin.walk - 5.5) / 1.5),
+      };
     },
     over(c, G) {
       const cin = ending(G); if (!cin) return;
       const bar = 64 * smooth(cin.t / 2.5);
       A.rect(c, '#000', 0, 0, 960, bar); A.rect(c, '#000', 0, 540 - bar, 960, bar);
-      const i = Math.floor((cin.t - LEAD) / BEAT), line = cin.lines[i];
-      if (!line) return;
-      const u = cin.t - LEAD - i * BEAT;
+      const fadeToBlack = smooth((cin.t - cin.blackout) / 2);
+      const reveal = smooth((cin.t - cin.porch) / 1.4);
+      c.fillStyle = `rgba(0,0,0,${fadeToBlack * (1 - reveal * 0.78)})`;
+      c.fillRect(0, 0, 960, 540);
+      const event = cin.events.find(e => cin.t >= e.at && cin.t < e.at + BEAT);
+      if (!event) { c.globalAlpha = 1; return; }
+      const u = cin.t - event.at;
       c.globalAlpha = Math.min(1, u / 0.7, (BEAT - u) / 0.6);
       c.font = `19px ${A.FONT}`;
-      if (c.measureText(line).width < 880) A.text(c, '#ecdcc4', line, 480, 514, 19, 'center');
+      const color = event.voice === 'adult' ? '#cbdce2' : '#ecdcc4';
+      if (c.measureText(event.text).width < 880) A.text(c, color, event.text, 480, 514, 19, 'center');
       else {
-        const words = line.split(' '), half = Math.ceil(words.length / 2);
-        A.text(c, '#ecdcc4', words.slice(0, half).join(' '), 480, 500, 19, 'center');
-        A.text(c, '#ecdcc4', words.slice(half).join(' '), 480, 526, 19, 'center');
+        const words = event.text.split(' '), half = Math.ceil(words.length / 2);
+        A.text(c, color, words.slice(0, half).join(' '), 480, 500, 19, 'center');
+        A.text(c, color, words.slice(half).join(' '), 480, 526, 19, 'center');
       }
       c.globalAlpha = 1;
     },
@@ -102,18 +137,21 @@
         use: G => G.say(['Sky reads a sentence out loud from the textbook, to the yard: "Leadership is a choice." She nods at it like it agreed with her.', 'The man across the street is watching. Sarah doesn\'t look at the man.']) },
       { id: 'river', name: 'River', x: 60, y: 270, w: 70, h: 200, visible: eve, sfx: 'talk',
         use: G => {
-          if (G.flag('riverDusk')) return G.say(['River is on the step, pinching out a joint between two fingers and tucking it behind his ear for later. He lifts his chin at her.']);
+          if (G.flag('riverDusk')) {
+            if (G.flag('jewelCall') && !G.flag('jewelTalk')) return riverJewel(G);
+            return G.say(['River is on the step, pinching out a joint between two fingers and tucking it behind his ear for later. He lifts his chin at her.']);
+          }
           G.set('riverDusk');
           G.say(['River is sitting on the step, a joint going in his cupped hand. He waves the smoke away from her, late, like that counts.',
             'He just got up a few hours ago. "Hey, you. How was school?"', { choice: [
             { text: '"Good."', then: g => g.say(['"That\'s my girl. You work so hard. We\'re so proud of you." He says it to the street.',
               'He hugs her. He smells like pot and microwave popcorn.',
               '"Your mom\'s on shift till midnight. She\'s a warrior, man."',
-              '"There\'s a Salisbury steak in the freezer if you\'re hungry. Go wild."']) },
+              '"There\'s a Salisbury steak in the freezer if you\'re hungry. Go wild."', g => { if (g.flag('jewelCall')) riverJewel(g); }]) },
             { text: '"I don\'t know. Weird."', then: g => g.say(['River nods for a long time. "Weird is good, Sarah-bean. We raised you to be weird."',
               'He hugs her anyway. Or because. He smells like pot and microwave popcorn.',
               '"Your mom\'s on shift till midnight. She\'s a warrior, man."',
-              '"There\'s a Salisbury steak in the freezer if you\'re hungry. Go wild."']) },
+              '"There\'s a Salisbury steak in the freezer if you\'re hungry. Go wild."', g => { if (g.flag('jewelCall')) riverJewel(g); }]) },
           ] }]);
         } },
       { id: 'chimes', name: 'Wind chimes', x: 40, y: 200, w: 50, h: 70, sfx: 'chime',
@@ -154,7 +192,9 @@
             ] }]);
         } },
       { id: 'curb', name: 'The curb', x: 640, y: 420, w: 120, h: 60, visible: G => G.flag('burrito') && !G.cinematic, sfx: 'cloth',
-        use: G => startEnding(G) },
+        use: G => !G.flag('jewelCall') ? G.think('One more call before she goes home.', 4)
+          : !G.flag('jewelTalk') ? G.think('River is still on the step. He has not heard about the call.', 5)
+            : startEnding(G) },
     ],
     draw(c, G) {
       const e = eve(G), cin = ending(G);
@@ -172,7 +212,7 @@
       A.rect(c, 'rgba(255,255,255,0.12)', 30, 210, 40, 120);
       A.rect(c, '#5a7a7a', 124, 236, 52, 168);
       A.rect(c, e ? '#e8b060' : '#2a3a4a', 196, 220, 40, 50); A.rect(c, '#e8dcc0', 194, 218, 44, 4);
-      if (cin && cin.t > cin.sky && cin.t < cin.sky + BEAT) {
+      if (cin && cin.t > cin.riverAt && cin.t < cin.riverAt + BEAT) {
         // River's silhouette crosses the lit window and waves.
         const u = cin.t - cin.sky, sx = u < 1 ? 186 + 30 * smooth(u) : u < 3.6 ? 216 : 216 + 34 * smooth((u - 3.6) / 1);
         c.save(); c.beginPath(); c.rect(196, 220, 40, 50); c.clip();
@@ -220,15 +260,24 @@
       if (e && !G.cinematic) A.person(c, 96, 404, { skin: '#dcae8a', hair: '#7a5a3a', long: true, beard: true, top: '#6a7a5a', pants: '#5a5a7a', scale: 0.8 });
     },
     front(c, G) {
-      if (G.cinematic) A.sitting(c, 700, 470, 1, { beads: G.flag('beads'), burrito: true });
+      const cin = ending(G);
+      if (!cin) return;
+      if (cin.t < cin.walk) A.sitting(c, 700, 470, 1, { beads: G.flag('beads'), burrito: true });
+      else {
+        const progress = smooth((cin.t - cin.walk) / (cin.done - cin.walk));
+        A.person(c, 700 - 550 * progress, 470, {
+          skin: '#dcae8a', hair: '#38261f', top: '#8a667a', pants: '#3a4656',
+          scale: 0.72, facing: -1,
+        });
+      }
     },
     light(c, G) {
       if (!eve(G)) return;
       A.dusk(c);
       const cin = ending(G), t = cin ? cin.t : 99, lights = cin ? cin.lights : [0, 0, 0];
-      A.glow(c, 216, 245, 70, 'rgba(255,170,80,0.45)');
-      A.glow(c, 800, 300, 90, 'rgba(255,220,140,0.25)');
-      [[698, 158], [40, 150], [940, 150]].forEach(([x, y], i) => { if (t > lights[i]) A.glow(c, x, y, 120, 'rgba(255,200,120,0.4)'); });
+      if (!cin || t < lights[0]) A.glow(c, 216, 245, 70, 'rgba(255,170,80,0.45)');
+      if (!cin || t < lights[1]) A.glow(c, 800, 300, 90, 'rgba(255,220,140,0.25)');
+      [[698, 158], [40, 150], [940, 150]].forEach(([x, y], i) => { if (!cin || t < lights[i]) A.glow(c, x, y, 120, 'rgba(255,200,120,0.4)'); });
       if (cin && t > cin.porch) A.glow(c, 150, 230, 95, 'rgba(255,214,150,0.55)');
       for (let r = 0; r < 2; r++) for (let k = 0; k < 4; k++) if ((r + k) % 3) A.glow(c, 418 + k * 60, 168 + r * 70, 40, 'rgba(255,190,100,0.25)');
     },
@@ -252,7 +301,21 @@
         use: G => G.say(['Folk Arts Rare Records. Old 78s in the window and a hand-lettered sign.',
           'River knows the man inside by name. He still owes him for a Coltrane he took home "to listen to first."']) },
       { id: 'payphone', name: 'Payphone', x: 400, y: 260, w: 50, h: 150, sfx: 'phone',
-        use: G => G.say(['She picks up the receiver just to hear the dial tone.', 'It sounds exactly like she remembers. She hangs up before she can think about who she\'d call.']) },
+        navigation: { label: G => G.flag('jewelCall') ? 'Payphone' : 'Call Grandma Jewel', enabled: eve },
+        use: G => {
+          if (!eve(G)) return G.say(['She picks up the receiver just to hear the dial tone.',
+            'The number is in her fingers. She puts the receiver back.']);
+          if (G.flag('jewelCall')) return G.say(['The dial tone. Her thumb remembers the number.']);
+          G.say(['She dials the operator, then Jewel\'s number. Collect.',
+            'The operator asks if she will accept the charges. A pause. "Yes," Jewel says.',
+            '"Sarah? Is River still sleeping all day, that boy?"',
+            '"Are you eating? I can bring something by. Come Sunday. I\'ll make the ham."',
+            'The words come out before she can think about them. "I love you, Grandma."',
+            'Jewel laughs, surprised. "Well. I love you too, honey."',
+            'Sarah holds the receiver against her ear after the line goes quiet.',
+            g => { g.set('jewelCall'); g.addClue('jewelCall', 'Collect call. Grandma Jewel always answered. Sunday ham.'); },
+            g => g.think('She had been gone ten years. I had forgotten what her voice sounded like.', 7, 'adult')]);
+        } },
       { id: 'boxes', name: 'Newspaper boxes', x: 465, y: 330, w: 70, h: 80, sfx: 'paper',
         use: G => G.say(['Union-Tribune. The Reader, free. She takes a Reader for the movie times, out of habit, and never looks at them.']) },
       { id: 'busstop', name: G => (eve(G) ? 'Bus stop' : 'Bus stop (school)'), x: 560, y: 250, w: 140, h: 220, sfx: null,

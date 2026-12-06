@@ -8,9 +8,13 @@
     thoughts: [
       'Everyone walks like they were told where to go. Maybe they were. Maybe she missed that day.',
       { text: 'Her locker. Her hands knew. Like the rest of her is the only part that got lost.', when: G => G.flag('locker') },
+      { text: 'I am older now than my mother was that morning.', voice: 'adult', when: G => G.flag('arrived') },
     ],
     onEnter(G) {
-      if (!G.flag('arrived')) { G.set('arrived'); G.think('Mission Bay High. She\'s been here a hundred times. She has never been here.', 6); }
+      if (!G.flag('arrived')) {
+        G.set('arrived');
+        G.think('Mission Bay High. She\'s been here a hundred times. She has never been here.', 6);
+      }
     },
     hotspots: [
       { id: 'locker', name: 'Locker 1127', x: 150, y: 220, w: 70, h: 190, sfx: 'lock',
@@ -24,8 +28,8 @@
         use: G => {
           if (G.flag('sweater')) return G.say(['Jen is laughing with someone else now. Sarah has a sentence ready, finally. Nobody to say it to.']);
           G.say(['A girl with butterfly clips and a choker. Jen. They had P.E. together. Or will. Or did.', '"Hey. Where\'d you get your sweater?"', { choice: [
-            { text: '"Contempo."', then: g => { g.set('sweater', 'contempo'); g.say(['"Oh. Cute." Jen\'s already looking past her.', 'The sweater itches a little more than it did.']); } },
-            { text: '"It was my mom\'s."', then: g => { g.set('sweater', 'mom'); g.say(['"Oh. Vintage. Cool." Jen nods like that\'s a whole answer.', 'It was in a garbage bag by the door, for Goodwill. Then it wasn\'t. Then Jen\'s gone.']); } },
+            { text: '"Contempo."', then: g => { g.set('sweater', 'contempo'); g.say(['"Oh. Cute." Jen\'s already looking past her.', 'The sweater itches a little more than it did.', ...christmas(g)]); } },
+            { text: '"It was my mom\'s."', then: g => { g.set('sweater', 'mom'); g.say(['"Oh. Vintage. Cool." Jen nods like that\'s a whole answer.', 'It was in a garbage bag by the door, for Goodwill. Then it wasn\'t. Then Jen\'s gone.', ...christmas(g)]); } },
           ] }]);
         } },
       { id: 'formal', name: 'Poster', x: 360, y: 180, w: 90, h: 110,
@@ -84,6 +88,10 @@
       A.person(c, 860, 460, { top: '#4a4a4a', hair: '#1a1a1a', pants: '#2a2a3a', cap: '#8a1a1a', scale: 0.88 });
     },
   };
+  const christmas = G => ['"What are you getting for Christmas?" Jen asks.',
+    'Sarah hears River: "We don\'t do Christmas. It\'s a consumer holiday."',
+    '"We don\'t do Christmas," she says. "It\'s just buying things."',
+    'Jen nods. Her butterfly clips catch the fluorescent light.'];
   const slipDone = (G, lines) => {
     G.set('office');
     G.say(lines.concat(['Behind it, folded small: the free-lunch form. Every line in her handwriting. Sky signed the bottom without reading it.', 'There\'s a boy right behind her in line.', { choice: [

@@ -125,6 +125,9 @@
             'In the fitting-room mirror the outfit looks right. She looks like somebody else wearing it.',
             'She checks the tag. $38. She does the math, then does it again, like it might come out different.',
             'She hangs it back up so neatly nobody could ever tell.',
+            'The Christmas lights are already up. She remembers this mall with Jewel, a check in her pocket marked GAS.',
+            'Sky bought a leather planner for business school. River came back to the car with KFC. "Treating the family," Sky said.',
+            g => g.think('I didn\'t know what the check was for then.', 6, 'adult'),
             g => { g.set('fitting'); g.addClue('tag', '$38. Did the math twice.'); mallCheck(g); }]);
         } },
       { id: 'booth', name: 'Photo booth', x: 492, y: 250, w: 62, h: 160, sfx: 'cloth',
@@ -160,6 +163,12 @@
       A.text(c, '#fff', 'MISSION VALLEY CENTER', 91, 180, 10, 'center');
       // stores
       A.rect(c, '#e8d8c0', 196, 190, 760, 220); A.rect(c, '#c8a888', 196, 190, 760, 16);
+      A.line(c, '#356448', 5, [204, 184, 950, 184]);
+      for (let i = 0; i < 20; i++) {
+        const x = 214 + i * 38, y = 184 + Math.sin(i * 1.4) * 5;
+        A.line(c, '#356448', 2, [x, 184, x, y + 8]);
+        A.circ(c, ['#c83a3a', '#f0d070', '#4a7ac0', '#e8e0d0'][i % 4], x, y + 13, 4);
+      }
       A.rect(c, '#f0d0e0', 204, 232, 88, 130); A.poly(c, '#e870a8', [214, 360, 214, 290, 248, 262, 282, 290, 282, 360]);
       A.text(c, '#8a3a6a', 'TOYS', 248, 224, 13, 'center');
       A.rect(c, '#2a2a3a', 304, 214, 174, 30); A.text(c, '#f0e8f0', 'CLOTHING', 391, 235, 15, 'center');

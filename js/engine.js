@@ -47,7 +47,7 @@
   // Lines are strings, functions (run when reached) or { choice: [{ text, then }] } (always last in a list).
   G.say = (lines, done) => G.queue.push({ lines: lines.slice(), i: 0, shown: 0, len: 1e9, sel: 0, done });
   // Inner thoughts: a caption at the bottom that never blocks play.
-  G.think = (text, dur) => { G.thought = { text, t: 0, dur: dur || Math.max(4, text.length / 14) }; };
+  G.think = (text, dur, voice) => { G.thought = { text, voice, t: 0, dur: dur || Math.max(4, text.length / 14) }; };
   G.fadeTo = (target, cb) => { G.fade.target = target; G.fade.cb = cb || null; };
   G.goto = (id, x) => G.fadeTo(1, () => {
     if (!G.scenes[id]) throw new Error('Unknown scene: ' + id);
@@ -271,7 +271,11 @@
     G.idle = blocked() || G.thought ? 0 : G.idle + dt;
     if (G.idle > 7 && s.thoughts) {
       const k = s.thoughts.findIndex((t, i) => !G.state.seen[s.id + i] && (!t.when || t.when(G)));
-      if (k >= 0) { G.state.seen[s.id + k] = 1; G.think(s.thoughts[k].text || s.thoughts[k]); }
+      if (k >= 0) {
+        const thought = s.thoughts[k];
+        G.state.seen[s.id + k] = 1;
+        G.think(thought.text || thought, undefined, thought.voice);
+      }
       G.idle = 0;
     }
     if ((saveTimer += dt) > 3) { saveTimer = 0; G.save(); }
@@ -393,13 +397,13 @@
   function drawThought() {
     const t = G.thought;
     if (!t || G.queue.length || G.notebook) return;
-    c.font = font(19, 'italic');
+    c.font = font(19, t.voice === 'adult' ? '' : 'italic');
     const lines = wrap(t.text, W - 120);
     c.save();
     c.globalAlpha = Math.max(0, Math.min(1, t.t / 0.8, (t.dur - t.t) / 0.8));
     const top = H - 60 - (lines.length - 1) * 25;
-    panel(30, top - 22, W - 60, 34 + (lines.length - 1) * 25, 'rgba(18,14,22,0.55)');
-    lines.forEach((ln, i) => { c.fillStyle = '#efe6d6'; c.textAlign = 'center'; c.fillText(ln, W / 2, top + i * 25); });
+    panel(30, top - 22, W - 60, 34 + (lines.length - 1) * 25, t.voice === 'adult' ? 'rgba(18,26,34,0.72)' : 'rgba(18,14,22,0.55)');
+    lines.forEach((ln, i) => { c.fillStyle = t.voice === 'adult' ? '#cbdce2' : '#efe6d6'; c.textAlign = 'center'; c.fillText(ln, W / 2, top + i * 25); });
     c.restore();
   }
   function drawNotebook() {

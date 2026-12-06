@@ -13,6 +13,7 @@
       'She knows it the way you know a song you haven\'t heard in years: all at once, and a little too well.',
       'It should feel strange. It does. It also feels like every morning.',
       g => g.addClue('year', 'December 9, 1997. A Tuesday. I\'m fourteen. I knew that already. I think.'),
+      g => g.think('I have not been fourteen in a long time.', 6, 'adult'),
     ]);
   };
 
@@ -39,7 +40,7 @@
         'Her cheek is pressed into the flat pillow. One foot has found the cold edge of the mattress.',
         'Across the room, the stuffed animals sag in their hammock. Nobody has moved.',
         'This is her room. She knows it is. It takes a second for that to feel true.',
-        g => { g.set('introDone'); g.think('What day is it?', 4); },
+        g => { g.set('introDone'); g.think('My back doesn\'t hurt. That\'s the first wrong thing.', 5, 'adult'); },
       ]);
     },
     thoughts: [
@@ -53,7 +54,9 @@
       { id: 'phone', name: 'Cordless phone', x: 168, y: 380, w: 60, h: 90, sfx: 'phone',
         use: G => G.say(['A cordless phone, the antenna pulled halfway out.',
           'Her thumb slides across the keypad like it\'s supposed to do something. It doesn\'t.',
-          'She puts it down and looks at her thumb for a while.']) },
+          'When she was eight, the bill collector called at supper. Sky put a finger to her lips and mouthed, "Tell them we\'re not home." River was on the couch, looking right at her.',
+          'She said it perfectly. Sky kissed the top of her head after.',
+          g => { g.set('collector'); g.addClue('collector', 'At eight, she told the bill collector her parents weren\'t home. They were.'); }]) },
       { id: 'hammock', name: 'Hammock', x: 270, y: 240, w: 250, h: 130, sfx: 'cloth',
         use: G => G.say(['A bear with one eye. A rabbit with no stuffing in its ears. A frog named Frog.',
           'The rope is duct-taped where it frayed. River said it was "character."',
@@ -159,7 +162,8 @@
         use: G => G.say(['Her face. Fourteen.',
           'The same face, and also not. Like a photo of herself she doesn\'t remember anyone taking.',
           'She checks again. Still fourteen.',
-          g => g.addClue('mirror', 'Fourteen in the mirror. I keep checking.')]) },
+          g => g.addClue('mirror', 'Fourteen in the mirror. I keep checking.'),
+          g => g.think('I used to think this face was the whole of me.', 6, 'adult')]) },
       { id: 'brushes', name: 'Toothbrushes', x: 360, y: 250, w: 70, h: 60, sfx: 'examine',
         use: G => G.say(['Three toothbrushes in a mug that says CLEAN AIR NOW.',
           'Two are splayed flat, older than anybody would admit. One is new, bright blue, from the drugstore. Hers. She bought it.']) },
@@ -230,6 +234,15 @@
         use: G => G.say(['A TV with a bent rabbit-ear antenna, on a milk crate.',
           'A VHS tape on top: "X-FILES NOV 97, DO NOT TAPE OVER" in Sky\'s capitals. Somebody taped over the first five minutes anyway.',
           g => g.dateClue('vhs', 'VHS: X-Files, Nov \'97. Do not tape over.')]) },
+      { id: 'jewelGift', name: 'Wrapped present', x: 236, y: 234, w: 72, h: 34, sfx: 'paper',
+        use: G => G.say(['A small present in red paper, on top of the television. No tree. A tag in careful handwriting: "Sarah. Love, Grandma Jewel."',
+          'A yellow sticky note in River\'s hand: "guilt trip".',
+          'She remembers Jewel driving it over herself. River said they don\'t do Christmas. Jewel left it anyway.']) },
+      { id: 'answering', name: 'Answering machine', x: 338, y: 372, w: 54, h: 42, sfx: 'phone',
+        use: G => G.say(['Sky\'s voice on the outgoing message: "We\'re a family of free thinkers. Leave a message and we\'ll call you back if we feel like it."',
+          'A beep. Then Grandma Jewel: "Sarah, honey, call me when you get home. I left something for your dad. He knows what it is."',
+          'The tape clicks off. The little counter says 03.',
+          g => { g.set('answering'); g.addClue('answering', 'Grandma Jewel left a message. The tape counter says 03.'); }]) },
       { id: 'paper', name: 'Newspaper', x: 340, y: 316, w: 70, h: 50, sfx: 'paper',
         use: G => G.say(['The Union-Tribune, folded to sports. SUPER BOWL XXXII COMES TO SAN DIEGO, January 25th.',
           '"Next month," it says. Next month.',
@@ -299,7 +312,9 @@
         use: G => G.say(['A notice from the gas and electric company, folded under the candle. FINAL, in red.',
           'Under it, a student loan statement in Sky\'s name. The number has a comma in it.',
           'On the envelope, in Sky\'s pen: "An investment in ME." Then, smaller: "in US."',
-          'River called it all "just paper." She folds it back the way it was.']) },
+          'River called it all "just paper." She folds it back the way it was.',
+          'Behind it, an old mortgage payoff letter. PAID IN FULL. Jewel Rivera. The house was hers before it was theirs.',
+          'River says his mother always wants to know where the money went.']) },
     ],
     draw(c, G) {
       A.room(c, '#d8b98c', '#7a5a40');
@@ -313,6 +328,12 @@
       A.rect(c, '#2f5f8a', 236, 350, 96, 56);
       A.rect(c, '#3a3632', 240, 278, 88, 74); A.rect(c, '#5a6a6a', 250, 288, 60, 52); A.rect(c, '#888', 314, 296, 8, 30);
       A.line(c, '#555', 2, [284, 278, 260, 240, 284, 278, 316, 246]);
+      A.rect(c, '#a83a32', 250, 252, 50, 25); A.rect(c, '#d8b84a', 269, 252, 8, 25); A.rect(c, '#d8b84a', 250, 260, 50, 5);
+      A.rect(c, '#f4e8d0', 282, 244, 22, 10); A.text(c, '#4a3a2a', 'J', 293, 252, 8, 'center');
+      // answering machine
+      A.rect(c, '#7a5a3a', 332, 406, 66, 6); A.rect(c, '#5a4030', 336, 412, 4, 28); A.rect(c, '#5a4030', 390, 412, 4, 28);
+      A.rect(c, '#34343a', 342, 378, 48, 28); A.rect(c, '#707078', 346, 382, 18, 8);
+      A.rect(c, '#aa4438', 369, 384, 5, 5); A.rect(c, '#777', 346, 394, 34, 3);
       A.rect(c, '#1a1a1a', 252, 270, 40, 9); A.rect(c, '#f0ead8', 258, 272, 28, 5);
       // tapestry + couch
       A.rect(c, '#4a6a8a', 350, 80, 160, 160);

@@ -1,12 +1,14 @@
 # Normal Heights
 
-A short, quiet adventure game set in San Diego in December 1997.
+A short, quiet adventure game set in San Diego in December 1997, remembered by
+adult Sarah.
 
-Sarah wakes up in her room in a little rented house off Adams Avenue. Everything
-is where she left it, and none of it feels quite like hers. Clue by clue she works
-out the day: a Tuesday in December, freshman year at Mission Bay High. Then she
-lives it: the bus, the hallway, English class, lunch, the trolley to Mission
-Valley, and a California burrito on the way home.
+Sarah wakes up inside her fourteen-year-old self in a little house off Adams
+Avenue. Clue by clue she works out the day: a Tuesday in December, freshman year
+at Mission Bay High. She lives it again: the bus, the hallway, English class,
+lunch, the trolley to Mission Valley, a call to Grandma Jewel, and a California
+burrito on the way home. Back on the curb, she tells River about the call.
+Brief, differently coloured thoughts belong to the adult woman who remembers.
 
 There's no combat and no score. It's a game about nostalgia, teenage melancholy,
 and the feeling of being slightly out of place, with a lo-fi boom-bap soundtrack.
@@ -76,7 +78,7 @@ tests/                    node:test playthrough and title tests
   grows to fit.
 - **Thoughts** (`G.think`) are captions at the bottom that never block play.
   Each scene also has a pool of thoughts that surface one at a time when Sarah
-  lingers.
+  lingers. Adult Sarah's rare reflections use a distinct, plain caption style.
 - **Money** is a ledger in cents. `G.earn(id, cents)` and `G.spend(id, cents)`
   are keyed, so each payment happens exactly once, even after a reload. The
   amounts fit together exactly: the worst-case day still leaves the burrito's
@@ -107,9 +109,10 @@ node --test
 
 The tests load the real scripts into a `vm` context with stubbed DOM and audio,
 then drive the game through keyboard events and `G.step`. They cover a full
-playthrough to the ending, worst-case spending, gated exits, the order
-correction at Rolberto's, no double charges after a reload, and title
-resume/restart.
+playthrough to the blackout-and-porch-light ending, the collect call's effect
+on Sarah's unchanged budget, worst-case spending, gated exits, the order
+correction at Rolberto's, no double charges after a reload, optional evidence,
+and title resume/restart.
 
 ## Notes
 

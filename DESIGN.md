@@ -5,13 +5,13 @@ Status: implemented. This is a standalone project and is independent of the
 itself was not edited, linked or imported.
 
 ## Pitch
-Sarah wakes in a tiny old house just off Adams Avenue. From the things around
-her she works out that it is **December 1997**, her freshman year at Mission
-Bay High. Everyone treats her as an ordinary fourteen-year-old. She keeps
-feeling half a beat behind the room. She is literally out of place in time,
-and the game lets the player sense, without ever saying, that the feeling of
-not belonging was there long before this day. Nothing explains how she got
-here. No romance, no meeting, no rescue.
+Adult Sarah wakes inside her fourteen-year-old body in a tiny old house just
+off Adams Avenue. Clues let her work out that it is **December 1997**, her
+freshman year at Mission Bay High. The player first sees the day through the
+teenage confusion; spare, cooler-coloured thoughts belong to the woman who
+remembers it. She is out of place in time, but the school, the house and her
+parents begin to show what else had always felt wrong. Nothing explains how
+she got here. No romance, no meeting, no rescue.
 
 Mood: nostalgia, teenage melancholy and confusion, quiet alienation. English
 only.
@@ -44,11 +44,14 @@ passing a joint, under a tapestry of a sun with a face; Sky calls religion
 and it leaves Sarah with a hunger she can't name.
 
 They talk like wonderful parents. "Hard work and kindness are everything."
-"We're so proud of you." "We trust you." They say it warmly and often, and
-they mean it in the moment. In practice Sarah packs nothing because there is
-nothing, fills out her own forms, clips the coupons, does the laundry, and
-waits on the curb because nobody calls her in. The praise and the neglect
-arrive together, in the same voice, and nobody ever points at the gap.
+"We're so proud of you." "We trust you." Sky says she is Sarah's friend first
+and that Sarah can decide for herself. They say it warmly and mean it in the
+moment. In practice Sarah packs nothing because there is nothing, fills out
+her own forms, clips the coupons, does the laundry, and waits on the curb
+because nobody calls her in. Their house was paid for by River's mother,
+Grandma Jewel, whose calls River calls nagging. Sarah loves Jewel and knows
+how often she showed up; for years she could not put that knowledge beside
+the other facts.
 
 That gap is the source of Sarah's quiet dysfunction. She cannot be angry at
 people who are so gentle and so sure they are doing well, so she learns to
@@ -57,32 +60,48 @@ sweater came from. With peers she is always watching how other families work
 (the crustless sandwich, the note on the napkin, the mom who "never lets" her
 have Lunchables) and adjusting half a beat late.
 
-So the out-of-place feeling did not start in 1997, and it is not only about
-time. Waking up out of time only makes that old feeling visible.
+As adult Sarah revisits the day, scattered details join up: the house Jewel
+paid for, the gifts she brought, her unanswered messages and the Sundays
+River kept postponing. Sky and River's cheerful speeches about friendship,
+choice, freedom and open-mindedness do not match who did the work or who paid.
+Sarah does not name this in the moment. The adult voice arrives only in brief
+recognitions, until the ending lets her sit beside the girl who could not yet
+see the pattern clearly.
 
 How it shows, quietly, through objects and short memories, never speeches:
 - **House:** a chore wheel with "Sky" and "River" instead of Mom and Dad whose
   arrow hasn't moved since August; a fridge note, "Hard work + kindness =
   EVERYTHING", above two Hungry-Man dinners; River asleep on the couch at
-  breakfast time with the TV still on from the night before.
+  breakfast time with the TV still on from the night before. A Christmas gift
+  from Jewel sits on the TV, tagged for Sarah, while River calls it a guilt
+  trip. A mortgage payoff letter carries Jewel's name.
 - **Childhood memory fragments:** a beautiful painted lunchbox that was mostly
   empty, and "I ate at home"; a beach birthday party where somebody else's mom
   drove her home; asking for a Barbie and getting a talk about love, the same
   week a yard-sale bread machine came home and never left its box.
 - **School:** she studies how the other girls and their families work, and
-  covers for her own half a second late. A teacher's "your parents must be so
-  cool" lands wrong.
-- **Mall:** the richest-feeling place in the game and the most out of reach.
+  covers for her own half a second late. Asked about Christmas, she repeats
+  River's line about consumerism. A teacher's "your parents must be so cool"
+  lands wrong.
+- **Mall:** Christmas lights and a remembered check from Jewel, marked for
+  gas, which Sky spends on a business-school planner while River returns with
+  KFC. The mall is the richest-feeling place in the game and the most out of
+  reach.
 - **Maison Marie:** a voodoo shop full of things people believe in enough to
   light, feed and pin. She is fascinated and stands closer than she needs to.
 - **Rolberto's:** her first time inside, after a lifetime of walking past.
   Ordering a California burrito, the most ordinary San Diego thing, is a small
   rebellious act. She loves it, and feels like she took something without
   knowing from whom.
+- **Payphone at dusk:** Sarah calls Jewel collect. Jewel accepts, asks if
+  Sarah is eating, and offers Sunday ham. Sarah says "I love you, Grandma,"
+  something she never said at fourteen. The call costs none of Sarah's bus
+  money.
 
-She is not angry at them, and the game does not judge them out loud. It is
-tender, complicated and a little sad: they love her in words, and the words
-are the part that arrives.
+The game does not diagnose the parents or turn them into villains. Their
+affection is real, and so is the gap between what they say and what they do.
+The adult Sarah's clarity comes from remembered particulars, not a speech
+about what they mean.
 
 ## The pull underneath (design intent, never stated in game)
 Sarah wants to be normal and invisible. She also wants to be the good,
@@ -90,14 +109,19 @@ uncomplaining kid Sky and River keep describing. The game never names this.
 No one says "fit in", "normal", "neglect" as a theme, no choice is labeled,
 nothing is counted or scored. The player should feel it the way a
 fourteen-year-old does: as confusion, a heaviness she can't explain, and a
-habit of replaying small moments.
+habit of replaying small moments. The adult voice appears sparingly, first as
+an uneasy recognition and later as a gentler way of seeing the girl she was.
 
 Writing rules:
 - Show the moment, cut away before the feeling is explained.
 - Sarah's thoughts are short, unsure and often contradict themselves
   ("Whatever. It's fine." then, later, the same thing again).
 - She almost never connects a moment to her parents out loud.
-- No lessons, no epiphanies, no summary at the end.
+- Adult Sarah's thoughts use a plain, cool-toned caption, distinct from the
+  girl's italic thoughts. Keep these rare and factual; let the memories do
+  most of the work.
+- The ending earns a small clarity, then offers the girl care rather than a
+  diagnosis or a lesson.
 
 ### Small moments
 Ordinary people put her in brief situations with two possible responses. The
@@ -110,6 +134,10 @@ never recorded as a choice.
   swap-meet beads and a napkin note: "braid these in u later??" Okay: Sarah
   braids them in herself, and later on the bus a few beads are in her palm.
   Not today: she leaves them, and he mumbles "Be kind, man" in his sleep.
+- **The house:** a present from Grandma Jewel has no tree around it. River's
+  sticky note says "guilt trip". Behind the utility bill is the mortgage
+  payoff letter, paid in full under Jewel's name. The answering machine keeps
+  her message after Sky's outgoing pitch about "free thinkers".
 - **Halloran Court:** Sky, in her bathrobe on the rug with a fully
   highlighted management textbook, calls Sarah "a strong woman. You get that
   from me," and gives her five ones for lunch: "I was going to make you
@@ -120,7 +148,8 @@ never recorded as a choice.
   MBA. "She's weird." or "She's in business school." ("My mom says she
   answers phones." "Both.")
 - **School hallway:** a girl asks where she got her sweater. "Contempo." or
-  "It was my mom's." (It was in the Goodwill bag.)
+  "It was my mom's." (It was in the Goodwill bag.) Jen asks about Christmas;
+  Sarah repeats a line she learned from River.
 - **English class:** "Describe a place where you belong." She writes
   something about the ocean, or nothing. The teacher's note is kind and
   misses the point.
@@ -131,7 +160,8 @@ never recorded as a choice.
   free-lunch form Sarah filled out herself.
 - **Mall:** an unnamed clothing store, a photo booth, girls comparing bags. In
   the fitting-room mirror the outfit looks right and she looks like someone
-  else; she checks the tag and hangs it back up (see Money).
+  else; she checks the tag and hangs it back up (see Money). Christmas lights
+  bring back Jewel's gas check, Sky's planner and River's KFC.
 - **Maison Marie:** the woman at the counter says "You look like you're a long
   way from home, baby" and offers a red flannel charm bag, free. "Take it." or
   "We're atheists." The second comes out in River's voice; "That's all right.
@@ -143,11 +173,14 @@ never recorded as a choice.
   getting up, asks how school was.
   "Good." brings "We're so proud of you", said to the street; either way,
   "Your mom's on shift till midnight. She's a warrior, man," and there's a
-  Salisbury steak in the freezer.
+  Salisbury steak in the freezer. After the call to Jewel, he calls her
+  concern nagging and puts off Sunday again.
+- **Payphone:** Jewel accepts the collect call. She asks if Sarah is eating
+  and says she'll make ham on Sunday. Sarah says "I love you, Grandma." The
+  older Sarah hears the voice she had forgotten.
 
-Echoes, not records: a later line may quietly reflect an earlier answer (a
-bead found in a coat pocket, the unsigned slip still in her binder), so the
-player senses the weight without a tally.
+Echoes, not records: later lines quietly reflect what the player saw (the
+beads, Jewel's answering-machine message, the charm), without scoring choices.
 
 ## Period anchors (verified)
 - Born September 20, 1983, so she is 14 and a freshman in 1997–98.
@@ -183,13 +216,17 @@ quarters and dimes from the change jar plus a few crumpled ones from Sky. Every
 purchase spends it exactly once (also after reload). The amounts are fictional
 game numbers, not claims about 1997 prices.
 
-- **House:** a rented, sagging little place where nothing is new. Duct tape
-  on the hammock rope, a space heater instead of central heat, a shutoff
+- **House:** a sagging little family-owned place where nothing is new, paid
+  for by Jewel before Sarah was born. Duct tape on the hammock rope, a space
+  heater instead of central heat, a shutoff
   notice from the gas and electric company folded under a candle, with Sky's
   student loan statement under it ("An investment in ME"; River calls it all
   "just paper"), powdered milk, boxed macaroni, Tang, TV dinners in the
   freezer, and a stack of coupons Sarah clipped that nobody takes to the
-  store.
+  store. A Christmas gift from Grandma Jewel sits on the TV with no tree;
+  River's note calls it a "guilt trip". Behind the utility bill is the
+  mortgage payoff letter with Jewel's name. At eight, Sarah was asked to tell
+  a bill collector her parents were out while they were home.
 - **Halloran Court:** the shabby end of Normal Heights. Chain-link fences, a
   couch on a curb, a shopping cart in the alley, sun-faded paint, burglar bars
   on the corner store, an apartment building with a FOR RENT banner and a
@@ -248,7 +285,9 @@ and opens into both.
   **Kwan's Corner Market** (fictional, burglar bars on the windows), and a bus
   stop near Adams. See Money for detail.
 - **Adams Avenue:** Rolberto's, Maison Marie (fictional voodoo shop), Folk
-  Arts Rare Records, antique shops, payphone, newspaper boxes.
+  Arts Rare Records, payphone, newspaper boxes. At dusk, Sarah calls Jewel
+  collect before she goes home; this required story beat does not use her
+  bus-and-lunch money.
 - **Maison Marie (interior):** a wall of seven-day candles (ROAD OPENER,
   PEACEFUL HOME), an ancestor altar where they still feed the dead, a chalk
   vèvè for Papa Legba ("You must ask him first"), healing dolls ("pin where it
@@ -266,7 +305,8 @@ Trolley platform, mall walkway, outside AMC Mission Valley 20, a store window,
 food court and arcade noise. The out-of-time feeling is clearest here.
 
 ### 5. Adams Avenue at dusk
-Return by trolley and bus for the final errand.
+Return by trolley and bus. Call Jewel from the payphone, then go to
+Rolberto's. Sarah must bring the burrito home before the ending can begin.
 
 ## Quests (all required, in this order)
 1. **What year is it?** Gather date clues in the house; conclude December 1997,
@@ -274,14 +314,21 @@ Return by trolley and bus for the final errand.
 2. **First period, again.** Bus to school; hallway, class and lunch.
 3. **Somewhere in Mission Valley.** Bus and trolley to the mall; wander until
    everything is familiar except her place in it.
-4. **California burrito.** At Rolberto's: hesitate at the door and go in for
+4. **Call Jewel.** At dusk, call her collect from Adams Avenue. She accepts,
+   asks whether Sarah is eating, and invites them for Sunday ham. Sarah says
+   "I love you, Grandma." The call does not debit Sarah's money.
+5. **California burrito.** At Rolberto's: hesitate at the door and go in for
    the first time, read the board, order a California
    burrito, answer "For here or to go?", correct a wrong choice before paying,
    pay exactly once (also after reload), wait for the number, take the warm
    foil-wrapped burrito.
+6. **Go home.** River is on the step. Sarah tells him she called Jewel; he
+   calls his mother's concern nagging and puts off the Sunday visit. Then the
+   curb ending begins.
 
-Optional: corner-store purchase, browsing records, Maison Marie, childhood
-memory fragments, hip-hop references and inner thoughts.
+Optional: corner-store purchase, browsing records, Maison Marie, the
+answering-machine message, the bill-collector memory, hip-hop references and
+inner thoughts.
 
 ## Ending
 Dusk. Sarah sits on the curb outside Kwan's Corner Market with the California
@@ -293,17 +340,18 @@ passes the window with a KFC bucket and waves, and Sarah lifts the burrito
 back. Across town, Sky is on her call-center shift. She doesn't go in yet.
 
 A few last thoughts, small and unresolved: the burrito eaten slowly so it
-lasts, what she owes or will spend tomorrow, an echo of her journal entry, the
-beads and the Maison Marie charm (kept in her pocket, or refused in River's
-voice), sitting on this same
-curb as a little girl until the streetlights came on because nobody called her
-in ("We trust you," they said), a song stuck in her head, the feeling that she
-has been here before, and that she has never really been here at all. It is
-December 1997. It is also
-not. Then the porch light clicks on behind her, still with no one calling her
-name, and the camera tilts up to the first star before it fades.
-No explanation, no lesson, no realization put into words. Space or a click
-moves to the next line.
+lasts, an echo of her journal entry, the beads and the Maison Marie charm,
+sitting on this same curb as a little girl until the streetlights came on
+because nobody called her in. The date returns: December 1997, and also not.
+The streetlights, market sign and house window go dark. In the silence, the
+adult Sarah's captions begin: Jewel always answered; the house was paid for;
+River called concern nagging; the girl on the curb was not asking for much.
+She can sit beside her now. "Come inside."
+
+The porch light comes on. The girl stands, crosses the yard and goes in by
+herself. Adult Sarah has not rewritten the memory or rescued the child from
+it; she has finally stayed with her. The camera holds, then fades to the end
+screen. Space advances each caption, including the pause in darkness.
 
 ## Hip-hop references
 Only releases from before December 1997:
@@ -322,16 +370,16 @@ shown. No long lyrics, nothing explicit.
 Original, synthesized in the browser; no samples, melodies or breaks from real
 songs. Dusty boom-bap at 82–88 BPM, warm bass, soft Rhodes, vinyl crackle,
 slight tape wobble. House muted, Adams Avenue loose, school tense, mall
-distant, ending slower.
+distant, ending slower, then thinning at blackout.
 
 ## Build order
 1. ~~Create this separate project.~~ Done.
 2. Copy and adapt engine, art helpers, audio, dialogue, notebook and saves;
    new save key `normalheights-save-v2`; remove the bilingual system.
 3. House and date puzzle.
-4. Halloran Court, Adams Avenue, Rolberto's.
+4. Halloran Court, Adams Avenue, Maison Marie, the payphone and Rolberto's.
 5. Bus transition and Mission Bay High.
 6. Trolley transition and Mission Valley.
-7. California burrito quest and ending.
+7. Jewel's collect call, the first California burrito, and the blackout ending.
 8. Soundtrack, captions, hip-hop references.
 9. Node tests, then browser tests.

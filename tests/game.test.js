@@ -118,6 +118,9 @@ function playToBurrito(run, opts = {}) {
   use(run, 'platform'); use(run, 'door');
   assert.equal(g.state.scene, 'adams'); assert.equal(g.flag('evening'), true);
   assert.equal(g.money(), 285);
+  use(run, 'payphone');
+  assert.equal(g.flag('jewelCall'), true);
+  assert.equal(g.money(), 285, 'the collect call does not use Sarah\'s bus-and-lunch money');
   return run;
 }
 
@@ -128,6 +131,7 @@ test('a full day, worst-case spending, leaves exactly the price of the burrito',
   use(run, 'marie', [/atheists/]); assert.equal(G.val('charm'), 'refused');
   assert.equal(G.money(), 285, 'the charm is free');
   assert.ok(walk(run, 'right')); assert.equal(G.state.scene, 'adams');
+  assert.equal(G.flag('jewelCall'), true);
   use(run, 'rolbertos', [/Keep walking/, /Go in/]); assert.equal(G.state.scene, 'rolbertos');
   use(run, 'counter', [/Bean and cheese/, /Actually, a California/, /To go/]);
   assert.equal(G.money(), 0);
@@ -137,19 +141,25 @@ test('a full day, worst-case spending, leaves exactly the price of the burrito',
   assert.ok(walk(run, 'left')); assert.equal(G.state.scene, 'adams');
   assert.ok(walk(run, 'left')); assert.equal(G.state.scene, 'court');
   assert.equal(walk(run, 'left'), false, 'home waits at dusk');
+  use(run, 'curb');
+  assert.equal(G.cinematic, null, 'the ending waits until she tells River about Jewel');
   use(run, 'river', [/Weird/]);
+  assert.equal(G.flag('jewelTalk'), true);
   G.use(G.scenes.court.hotspots.find(h => h.id === 'curb'));
   const cin = G.cinematic;
   assert.equal(cin.stage, 'ending');
   assert.ok(cin.lines.includes('Nobody ever called her in. \"We trust you,\" they said. She waited anyway.'));
   assert.ok(cin.lines.some(l => l.startsWith('"We\'re atheists," she\'d said')));
-  assert.ok(cin.lines.at(-1) === 'It is also not.');
+  assert.ok(cin.lines.includes('Jewel always answered.'));
+  assert.ok(cin.lines.at(-1) === 'Come inside.');
+  assert.ok(cin.events.some(e => e.voice === 'adult' && e.text === 'Come inside.'));
+  assert.ok(cin.blackout > 0 && cin.walk > cin.porch);
   assert.ok(G.scenes.court.camera(G).z >= 1, 'the ending is framed by a camera');
   run.press('Space');
   assert.equal(cin.t, 4, 'Space skips to the first line');
   run.press('Space');
   assert.equal(cin.t, 8.8, 'and on to the next one');
-  for (let n = 0; n < 1800 && G.mode !== 'end'; n++) G.step(0.05);
+  for (let n = 0; n < 3200 && G.mode !== 'end'; n++) G.step(0.05);
   assert.equal(G.mode, 'end');
   assert.equal(G.flag('finished'), true);
 });
@@ -222,6 +232,11 @@ test('every scene labels its routes and travel labels reflect gates and ride des
     G.state.ride = ride;
     assert.equal(G.navigation()[0].text, label);
   }
+  G.state.scene = 'adams';
+  const phone = () => G.navigation().find(route => route.hotspot && route.hotspot.id === 'payphone');
+  assert.equal(phone().enabled, false);
+  G.set('evening');
+  assert.equal(phone().enabled, true);
 });
 
 test('the family PC records Sarah\'s scholarship without changing her spending money', () => {
@@ -235,4 +250,38 @@ test('the family PC records Sarah\'s scholarship without changing her spending m
   settle(run);
   assert.equal(run.G.has('computer'), true);
   assert.equal(run.G.money(), 0);
+});
+
+test('Jewel\'s answering-machine message is optional evidence, not a blocking quest item', () => {
+  const run = start();
+  run.G.state.scene = 'living';
+  const h = run.G.scenes.living.hotspots.find(h => h.id === 'answering');
+  run.G.use(h);
+  const lines = run.G.queue[0].lines.filter(line => typeof line === 'string').join(' ');
+  assert.match(lines, /family of free thinkers/);
+  assert.match(lines, /Grandma Jewel/);
+  settle(run);
+  assert.equal(run.G.flag('answering'), true);
+  assert.equal(run.G.money(), 0);
+});
+
+test('the bill-collector memory is available from the childhood phone', () => {
+  const run = start();
+  const phone = run.G.scenes.room.hotspots.find(h => h.id === 'phone');
+  run.G.use(phone);
+  const lines = run.G.queue[0].lines.filter(line => typeof line === 'string').join(' ');
+  assert.match(lines, /bill collector/);
+  assert.match(lines, /River was on the couch/);
+  settle(run);
+  assert.equal(run.G.flag('collector'), true);
+});
+
+test('the date revelation includes adult Sarah\'s distinct reflection', () => {
+  const run = start();
+  ['calendar', 'schedule', 'tapes'].forEach(id => use(run, id));
+  assert.ok(walk(run, 'right')); assert.ok(walk(run, 'right'));
+  use(run, 'paper');
+  assert.equal(run.G.flag('year'), true);
+  assert.equal(run.G.thought.voice, 'adult');
+  assert.match(run.G.thought.text, /not been fourteen/);
 });
