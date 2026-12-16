@@ -21,6 +21,8 @@ room, a shared family PC was bought with her scholarship money.
 
 **Play online:** https://fullstackjefsong.github.io/normalheights/
 
+**[Walkthrough](WALKTHROUGH.md):** a route through Sarah's day, with optional scenes and ending spoilers.
+
 Or open `index.html` in a browser, or serve the folder with any static server.
 
 | Input | Action |
