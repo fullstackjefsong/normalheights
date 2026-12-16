@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c2a37">
+  <title>Sarah's binder — Normal Heights walkthrough</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #243c59;
+      --pencil: #54595c;
+      --red: #973f48;
+      --rule: 30px;
+      --hand: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", Georgia, serif;
+      --type: "Courier New", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: repeating-linear-gradient(125deg, #ffffff04 0 1px, transparent 1px 4px), #2c2a37;
+      font: 1.0625rem / var(--rule) Georgia, serif;
+    }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:hover { color: var(--red); }
+    a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    .binder {
+      max-width: 66rem;
+      padding: 1.5rem;
+      margin: 2rem auto;
+      background: linear-gradient(100deg, #554659, #44384a 70%);
+      border: 1px solid #756478;
+      border-radius: 5px 9px 9px 5px;
+      box-shadow: inset 0 0 0 5px #312836, .45rem .65rem 1.4rem #16131a9c;
+    }
+    .sheet {
+      --paper: #f9f3e5;
+      --gutter: clamp(3.5rem, 9vw, 6.5rem);
+      --margin-rule: calc(var(--gutter) - 20px);
+      position: relative;
+      margin-block-end: 1.35rem;
+      padding: var(--rule) clamp(1.25rem, 5vw, 4rem) var(--rule) var(--gutter);
+      background:
+        linear-gradient(to right, transparent var(--margin-rule), #b65f6e88 var(--margin-rule) calc(var(--margin-rule) + 1px), transparent calc(var(--margin-rule) + 1px)),
+        repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule) - 1px), #748eac46 calc(var(--rule) - 1px) var(--rule)),
+        radial-gradient(ellipse at 90% 75%, #d9bf9136, transparent 80%),
+        var(--paper);
+      box-shadow: inset 2px 0 #fffbef, 2px 3px #d7cdb9, 4px 6px #a99b85, 6px 9px 7px #241b2b95;
+    }
+    .sheet:last-child { margin-block-end: 0; }
+    .late { --paper: #f2eadd; }
+    .holes {
+      position: absolute;
+      inset: calc(var(--rule) * 2) auto calc(var(--rule) * 2) calc(var(--margin-rule) / 2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .holes span {
+      width: 13px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #463a4e;
+      box-shadow: inset 0 2px 3px #241a2b, 0 0 0 1px #b2a693, 0 1px 1px 1px #fffaf0;
+    }
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+      padding-block: var(--rule) calc(var(--rule) * 2);
+      border-bottom: 1px dashed #897585;
+    }
+    .fields, .leaf, .ticket, .end-links, .tabs a {
+      font: bold .75rem / 1.5 var(--type);
+      letter-spacing: .06em;
+    }
+    .fields {
+      display: flex;
+      gap: .25rem 1rem;
+      flex-wrap: wrap;
+      margin: 0;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+    h1, h2, figcaption, .tabs p, .last-line {
+      font-family: var(--hand);
+      font-style: italic;
+    }
+    h1 {
+      margin: .2em 0 .12em;
+      font-size: clamp(2.75rem, 7vw, 5rem);
+      line-height: .94;
+      letter-spacing: -.045em;
+      transform: rotate(-2deg);
+    }
+    .subject { margin: .75rem 0 0; font: italic 1rem / 1.5 var(--hand); color: var(--pencil); }
+    .tabs, .scrap, .ticket { position: relative; }
+    .tabs {
+      padding: .5rem .9rem .8rem;
+      background: repeating-linear-gradient(90deg, #507b9d25 0 1px, transparent 1px 12px),
+                  repeating-linear-gradient(#507b9d25 0 1px, transparent 1px 12px), #e8e9db;
+      box-shadow: 1px 3px 4px #3e304330;
+      transform: rotate(2deg);
+    }
+    .tabs::before, .scrap::before {
+      content: "";
+      position: absolute;
+      top: -.45rem;
+      left: calc(50% - 1.8rem);
+      width: 3.6rem;
+      height: .9rem;
+      background: #d4b77985;
+      clip-path: polygon(2% 6%, 100% 0, 97% 31%, 100% 61%, 97% 100%, 0 94%, 3% 63%, 0 32%);
+      transform: rotate(-7deg);
+      pointer-events: none;
+    }
+    .tabs p { margin: 0 0 .3rem; font-size: 1rem; }
+    .tabs ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .65rem; }
+    .tabs a { display: inline-block; min-height: 24px; }
+    .leaf { margin: 0 0 var(--rule); text-align: right; color: var(--red); text-transform: uppercase; }
+    .entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 10.75rem);
+      column-gap: clamp(1rem, 3.5vw, 2.6rem);
+      align-items: start;
+      scroll-margin-top: var(--rule);
+    }
+    .entry + .entry { margin-top: calc(var(--rule) * 2); }
+    .masthead + .entry { margin-top: var(--rule); }
+    h2 { font-size: clamp(1.45rem, 3.4vw, 2.1rem); line-height: 1.2; margin: 0 0 .55em; }
+    .num { color: var(--red); font-size: .62em; margin-right: .35em; font-family: var(--type); font-style: normal; }
+    .copy p { margin: 0 0 var(--rule); }
+    .copy p:last-child { margin: 0; }
+    .step {
+      padding-inline-start: .7rem;
+      border-inline-start: 2px solid var(--red);
+    }
+    .step strong { color: #1e334c; }
+    .last-line { color: var(--red); }
+    .sketch {
+      margin: var(--rule) 0 0;
+      color: var(--pencil);
+      text-align: center;
+      transform: rotate(-4deg);
+    }
+    .sketch svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sketch .accent { color: var(--red); }
+    figcaption { margin-top: .5rem; font-size: .86rem; line-height: 1.5; }
+    .scrap { padding: .6rem; background: #e8d9ab; box-shadow: 1px 3px 4px #3e304330; transform: rotate(4deg); }
+    .ticket {
+      margin: var(--rule) 0 0;
+      border-block: 2px dashed #8c6653;
+      padding: .6rem .55rem;
+      background: #e8ceaa;
+      color: #513a37;
+      text-align: center;
+      transform: rotate(-5deg);
+    }
+    .ticket b { display: block; font-size: 1.5rem; letter-spacing: .12em; }
+    .end-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: calc(var(--rule) * 2); color: var(--red); }
+    @media (max-width: 68rem) { .binder { margin: 1rem; } }
+    @media (max-width: 42rem) {
+      .binder { margin: .45rem; padding: .55rem; }
+      .sheet {
+        --gutter: 2.15rem;
+        --margin-rule: 23px;
+        padding-right: .95rem;
+      }
+      .holes span { width: 8px; }
+      .masthead { grid-template-columns: 1fr; gap: 1.3rem; padding-block: .5rem var(--rule); }
+      .tabs { max-width: 23rem; transform: rotate(1deg); }
+      .entry { grid-template-columns: minmax(0, 1fr); }
+      .sketch, .ticket { width: min(53%, 9rem); margin: var(--rule) .3rem 0 auto; }
+      .entry + .entry { margin-top: calc(var(--rule) * 1.5); }
+    }
+    @media print {
+      body { background: white; }
+      .binder { border: 0; margin: 0; padding: 0; background: none; box-shadow: none; }
+      .sheet { box-shadow: none; }
+      .leaf, .entry h2 { break-after: avoid; }
+      .sketch, .ticket { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="binder" id="top">
+    <article class="sheet" aria-label="Sheet 1: Home">
+      <div class="holes" aria-hidden="true"><span></span><span></span><span></span></div>
+      <header class="masthead">
+        <div>
+          <p class="fields"><span>Mission Bay High</span><span>English 1 / P.2</span></p>
+          <h1>Sarah's notes</h1>
+          <p class="subject">Normal Heights &middot; December 1997</p>
+        </div>
+        <nav class="tabs" aria-label="Jump to an entry">
+          <p>Pages I meant to keep</p>
+          <ol>
+            <li><a href="#room">01 My room</a></li>
+            <li><a href="#house">02 The house</a></li>
+            <li><a href="#westbound">03 The bus</a></li>
+            <li><a href="#school">04 Room 114</a></li>
+            <li><a href="#mall">05 The mall</a></li>
+            <li><a href="#adams">06 Adams</a></li>
+            <li><a href="#forty-one">07 Forty-one</a></li>
+            <li><a href="#curb">08 The curb</a></li>
+          </ol>
+        </nav>
+      </header>
+      <section class="entry" id="room">
+        <div class="copy">
+          <h2><span class="num">01.</span> When the room comes back</h2>
+          <p>First it's just the color of the window, then nothing again, then the ceiling. My pillow has a hollow the exact shape of my cheek. Frog is still in the toy hammock. He has the best spot.</p>
+          <p class="step"><strong>Check the Calendar, Class schedule, and Discman and tapes. Go right through the bathroom and read the Newspaper in the front room.</strong> Four different clues make the date come back. The TV and tapes and the Flyer on the fridge count too, if I missed one. The eighth is crossed out in my own pen. Tuesday, December 9. I'm fourteen. I have to write that down.</p>
+          <p>Before I leave my room: the <strong>Cordless phone</strong>. I was eight when the bill collector called and I said nobody was home. Everybody was. That one comes back at the curb. The <strong>Binder</strong> has the lunch form and the aquarium slip under all the ballpoint stars. In the bathroom, the <strong>Mirror</strong> takes a second. The door hook still doesn't reach.</p>
+        </div>
+        <figure class="sketch">
+          <svg viewBox="0 0 174 128" aria-hidden="true">
+            <path d="M12 25l13 2m-8-7l2 10m130-14l12 2m-6-6l-4 12M19 25c27 48 50 64 81 60 28-4 43-36 54-68M21 28C48 92 72 114 109 96c22-11 32-31 45-77M28 42c21 18 37 27 57 27 26 0 49-19 63-40m-99 37l16-2m-6 13l23-7m-13 17l18-12m-5 19l17-16m-1 20l12-20m4 12l7-21"/>
+            <path d="M62 64c-7-8-4-17 3-19 2-11 13-11 16-2l14 1c5-9 17-3 16 4 9 6 14 17 6 20-15 7-47 7-55-4zm9-8c10 8 27 8 36-1m-34-9v2m28-1v2m-48 16c-7-5-12-5-15-1m83 2c8-3 11-8 9-11"/>
+            <path class="accent" d="M34 21l2 6 7 1-6 4 1 7-5-5-6 3 3-6-4-5 7 1zm93 16l3 4 5-1m-3-8l-2 5m15 61l3 6 7-1-5 5 2 6-6-3-5 4 1-7-5-4 7 1z"/>
+          </svg>
+          <figcaption>Frog. Not sharing.</figcaption>
+        </figure>
+      </section>
+      <section class="entry" id="house">
+        <div class="copy">
+          <h2><span class="num">02.</span> What the house keeps</h2>
+          <p>There's a present on top of the TV, where the tree isn't. Read Jewel's tag and River's sticky note. Play the <strong>Answering machine</strong> until the tape stops. Mom says we'll call back if we feel like it. Then Grandma's voice. The counter says <strong>03</strong>. I'll remember that later.</p>
+          <p>Look under the <strong>Candle</strong> on the right-hand counter: shutoff notice, Mom's student loan, an old mortgage letter. Read down to the name. At the <strong>Family PC</strong>, my scholarship letter is under the keyboard. My report is behind their things. Nobody won Solitaire. On and around the <strong>Fridge</strong> and <strong>Counter</strong>: the chore wheel, frozen dinners, coupons I cut out.</p>
+          <p>Try <strong>River (asleep)</strong>. If I say <em>Okay</em>, I braid the beads in myself using the dark part of the TV. Check my <strong>Pocket</strong> on the bus. If I say <em>Not today</em>, leave the beads with the corn and listen to Dad talk in his sleep.</p>
+          <p class="step"><strong>Take $4.35 from the Change jar and leave right for Halloran Court.</strong> The date and the jar both have to be done before I can leave. Let Mom finish talking under the pepper tree. Five ones, folded small. If I go back to her, she's reading out loud from the management book again.</p>
+        </div>
+        <figure class="sketch scrap">
+          <svg viewBox="0 0 145 99" aria-hidden="true">
+            <path d="M23 45l44-8 55 7-48 12zm0 0l3 36 49 10 44-16 3-31M74 56l1 35M27 58l45 10 47-13"/>
+            <path class="accent" d="M45 42l5 44 11 2-3-47m36-1l-5 6-15 3m14-4c-4-15-24-28-31-22-7 7 13 20 31 22 0-12 13-33 22-27 11 8-11 23-22 27m1 1c7 3 12 7 13 14m-16-14c-7 5-12 8-18 7"/>
+            <path d="M105 38l14-9 18 6-10 11-14 1z"/>
+          </svg>
+          <figcaption>She drove it over herself.</figcaption>
+        </figure>
+      </section>
+    </article>
+
+    <article class="sheet" aria-label="Sheet 2: School">
+      <div class="holes" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="leaf">02 &nbsp; / &nbsp; Things to turn in</p>
+      <section class="entry" id="westbound">
+        <div class="copy">
+          <h2><span class="num">03.</span> Halloran Court, westbound</h2>
+          <p>Dad made the <strong>Wind chimes</strong> out of spoons. They actually sound nice. At the <strong>Laundry room</strong>, I know which dryer eats quarters. The couch has been free for a week.</p>
+          <p>At <strong>Kwan's Corner Market</strong>, Lunchables bring back the lunchbox Mom painted with planets. Buy them if I want that choice at lunch. Trail mix is cheaper; just looking is free. Mr. Kwan lets me pay tomorrow, and the debt comes back in a line at the curb. Even if I pay for the Lunchables now and get the pretzel later, there's enough for dinner. Exactly enough.</p>
+          <p>Go right to <strong>Adams Avenue</strong>. I can lift the <strong>Payphone</strong> in the morning, but all I do is remember the number. Look at the 78s at <strong>Folk Arts Rare Records</strong> and the free <em>Reader</em> in the newspaper boxes. Maison Marie is open now or later. Rolberto's will have to wait till dark.</p>
+          <p class="step"><strong>Use the Bus stop to talk to Danny, then use it again to board for Mission Bay High.</strong> Either thing I say about Mom gets me on the bus. On the ride, look out the Window for the birthday at the beach, when everybody else had been picked up. <strong>Pull the cord to get off at school.</strong></p>
+        </div>
+        <aside class="ticket">WESTBOUND<br>TRANSFER<b>4 &times; 25&cent;</b>don't lose this</aside>
+      </section>
+      <section class="entry" id="school">
+        <div class="copy">
+          <h2><span class="num">04.</span> A place where you belong</h2>
+          <p>Try <strong>Locker 1127</strong>. My hand remembers. Talk to <strong>Jen</strong>; she'll ask about the sweater. Contempo or my mom's. Neither is what a Goodwill bag is called. When she asks about Christmas, I know exactly what Dad would say. At the <strong>Poster</strong> for Winter Formal, count the ticket, the dress, the ride.</p>
+          <p>At the optional <strong>Attendance office</strong>: turn in the aquarium slip as it is, sign Mom's name again without the title, or keep it. Hand in the free-lunch form if I want to get a tray. The secretary doesn't look up. I thought she would.</p>
+          <p class="step"><strong>Enter Room 114, choose Write at my desk, then speak to Ms. Alvarez.</strong> Write about the ocean or leave the page blank. Read her green note either way. The ending keeps the page I chose. Back in the hallway, <strong>go right and sit with the Girls at the planters.</strong> One of them moves over without stopping her story.</p>
+          <p>Get the cafeteria tray if I handed in the form, or eat the Lunchables if I bought them. With the Lunchables, somebody wishes her mom let her have them. If I say <em>I ate already</em>, watch what happens to the note folded into the napkin. Before leaving, listen to the boy's <strong>Walkman</strong>. The Fugees sound like they're in another room.</p>
+          <p class="step"><strong>After the planter scene, use the Bus stop for Mission Valley. Go through the trolley doors at the end of the ride.</strong></p>
+        </div>
+        <figure class="sketch">
+          <svg viewBox="0 0 174 105" aria-hidden="true">
+            <path d="M10 52c30-8 45 1 67-2 28-5 60 7 88-3M15 64c16 4 26 4 41-1 9-3 17-4 31-2m22-2c18 1 32 6 47 2M19 75c13 7 26 4 38 1s27-5 45 2c15 5 34 2 50-2M30 90c14 2 30-5 49-5 18 0 28 6 45 6m-42 8c20-1 30 1 45 2"/>
+            <path d="M33 34c4-6 9-7 14-1 3-9 11-12 18-9m10 11c4-5 8-4 11 1 2-6 5-8 11-8"/>
+            <path class="accent" d="M113 48c0-11 8-20 18-20s19 7 21 17m-21-26l1-8m12 12l5-9m6 17l8-4m-48-1l-6-7"/>
+          </svg>
+          <figcaption>before anybody gets there</figcaption>
+        </figure>
+      </section>
+    </article>
+
+    <article class="sheet late" aria-label="Sheet 3: Mission Valley and Adams Avenue">
+      <div class="holes" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="leaf">03 &nbsp; / &nbsp; After the bell</p>
+      <section class="entry" id="mall">
+        <div class="copy">
+          <h2><span class="num">05.</span> Mission Valley, still new</h2>
+          <p>The station smells like wet concrete. I remember when it was new. It <em>is</em> new.</p>
+          <p class="step"><strong>Visit the Clothing store, examine the AMC Mission Valley 20 marquee, and make a choice at Pretzels and arcade.</strong> A pretzel, one token, or Nothing all count. The trolley home won't be ready until I've finished all three.</p>
+          <p>In the fitting room, stay past the price tag. Grandma's check said GAS. That's not what came back to the car. Outside the theater, <em>Titanic</em> hasn't opened yet. I know more about it than I should. At the <strong>Toy store window</strong>, the Barbie house reminds me of the bread machine we never took out of the box.</p>
+          <p>Sit in the <strong>Photo booth</strong> without putting any money in. It's quieter with the curtain shut. Wave at the <strong>Girls with bags</strong> and see how long it takes the girl from English to place me. One token buys forty seconds with a kid in a Chargers jacket. The pretzel doesn't last much longer.</p>
+          <p class="step"><strong>Take Trolley home and pull the cord on the ride back.</strong> The lights are already coming on along Adams.</p>
+        </div>
+        <figure class="sketch scrap">
+          <svg viewBox="0 0 145 96" aria-hidden="true">
+            <path d="M21 18l30-10 73 12-9 63-77-9-23-25zm10 22c-1-7 8-9 9-1 0 7-8 8-9 1zm5-1C8 17 11 2 26 4c13 3-2 23 9 34"/>
+            <path class="accent" d="M55 38c-10-9-16 5-6 9 14 5 3 16-6 10m12-24L46 62m20-18c10-9 18 3 6 6 13 0 8 15-6 11m24-8c-18 10-4 20 6 13 7-6-15-16-5-23 10-9 20 3-1 10M61 74l42 5"/>
+          </svg>
+          <figcaption>Counted twice.</figcaption>
+        </figure>
+      </section>
+      <section class="entry" id="adams">
+        <div class="copy">
+          <h2><span class="num">06.</span> The voice on Adams Avenue</h2>
+          <p class="step"><strong>At the payphone choose Call Grandma Jewel. Stay through the whole conversation.</strong> Collect. None of my coins. She asks if I'm eating and says Sunday, ham. I don't remember deciding to tell her I love her. Wait until the line goes quiet.</p>
+          <p>If I haven't been to <strong>Maison Marie</strong>, go now. Read the <strong>Candles</strong> down to <em>Peaceful Home</em>. Somebody put water and food and a peppermint on the <strong>Altar</strong> for people who won't be coming through the door. The <strong>Chalk on the floor</strong> is for Papa Legba, who opens the door between worlds. Go around it. Read what the <strong>Dolls</strong> are really for. Smell the Florida Water in the <strong>Bottles</strong>.</p>
+          <p><strong>The woman at the counter</strong> offers a red flannel bag. Take it or say <em>We're atheists</em>. The bag doesn't cost anything. Neither does walking out without it, but both answers come back differently on the curb. Leave the shop to the right.</p>
+        </div>
+        <figure class="sketch">
+          <svg viewBox="0 0 174 145" aria-hidden="true">
+            <path d="M39 18l78 5-3 101-79-5zm78 5l15-8-4 98-14 11M39 18l16-9 77 6M72 31l35 2-1 18-36-1zm-2 30l35 2-1 36-35-2zm1 46l32 2-1 8-32-2zM83 63l-1 34m12-33l-1 33M70 72l34 2m-34 7l34 2m-34 6l34 2"/>
+            <path class="accent" d="M46 31c-8 10-10 50-1 61 6 7 14 3 14-5l-3-12-8 1V48l9 1 3-13c-3-8-9-9-14-5zm3 64c-1 19 13 16 11 31s-32 9-35-4c-2-8 4-11 12-10"/>
+            <path d="M141 30l11-5m-9 15l16 1m-19 10l13 5M27 131l-12 3m113-9l16 2"/>
+          </svg>
+          <figcaption>My thumb knew first.</figcaption>
+        </figure>
+      </section>
+    </article>
+
+    <article class="sheet late" aria-label="Sheet 4: The way home">
+      <div class="holes" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="leaf">04 &nbsp; / &nbsp; After dark</p>
+      <section class="entry" id="forty-one">
+        <div class="copy">
+          <h2><span class="num">07.</span> Forty-one</h2>
+          <p class="step"><strong>Enter Rolberto's. Order the California burrito at the Counter.</strong> I can pick Keep walking and go to the corner and back first. The door's still warm when I get back. Read the Menu board if I want. If I order something else by accident, choose <em>Sorry. Actually, a California burrito</em> before paying. For here or To go both get me out the door with it.</p>
+          <p class="step"><strong>Pay $2.85, wait for “Forty-one!” and collect it at the Pickup window.</strong> The receipt isn't the burrito. While I wait, watch which half the father gives his daughter. Try the Radio for a few seconds of A Tribe Called Quest. At the Salsa bar my hand goes straight to the green.</p>
+          <p class="last-line">The fries are inside.</p>
+        </div>
+        <aside class="ticket">ROLBERTO'S<br>ORDER NO.<b>41</b>few minutes, mija</aside>
+      </section>
+      <section class="entry" id="curb">
+        <div class="copy">
+          <h2><span class="num">08.</span> The curb by Kwan's</h2>
+          <p class="step"><strong>Leave Rolberto's to the left, then go left from Adams into Halloran Court. Speak to River on the step and finish the conversation about Jewel.</strong> Either answer about school is fine. If I talked to him before calling her, talk to him again. Listen to what he says about Sunday.</p>
+          <p class="step"><strong>Use “The curb” near Kwan's, not the front door.</strong> If it won't start, check three things: pick up the burrito, call Jewel, tell River.</p>
+          <p>Things that might come back here: the page from English, the beads, the little red bag (or what I said instead), the number on the tape, the bill collector, a dollar or two owed to Mr. Kwan. The street goes out. That isn't the end. Wait for the other voice, the porch light, and the walk across the yard. Stay until the end screen.</p>
+          <p class="last-line">I used to wait out here for somebody to call me in.</p>
+        </div>
+        <figure class="sketch">
+          <svg viewBox="0 0 174 122" aria-hidden="true">
+            <path d="M15 100c37 2 89-2 144 1m-137 9l133-1M38 97l1-49 49-34 51 31 1 52M30 51l58-41 58 37m-58-33l1 26M73 98V56l29-1v43m-12-20h5M46 59h18v20H46zm66-1h17v20h-17zM62 99l-11 9m60-9l12 9"/>
+            <path class="accent" d="M105 57l1-8 6-1 2 9zm3 3l-1 5m7-5l4 4m-6-20l2-4M83 104l-14 10m29-10l17 10"/>
+            <path d="M14 27l3 6 6 1-5 3 1 6-5-4-5 3 1-6-5-4 6-1zm132-8l2 4 5 1-4 3 1 5-4-3-5 2 1-5-4-3 5-1z"/>
+          </svg>
+          <figcaption>Leave the light on.</figcaption>
+        </figure>
+      </section>
+      <footer class="end-links">
+        <a href="#top">Back to the first page</a>
+        <a href="index.html">Play Normal Heights</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
